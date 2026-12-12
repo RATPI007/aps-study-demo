@@ -1,0 +1,36 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function googleUser() {
+      return request.auth != null && request.auth.token.email_verified == true
+        && request.auth.token.firebase.sign_in_provider == 'google.com';
+    }
+    function active() {
+      return googleUser() && exists(/databases/$(database)/documents/authorizedUsers/$(request.auth.uid))
+        && get(/databases/$(database)/documents/authorizedUsers/$(request.auth.uid)).data.active == true;
+    }
+    match /authorizedUsers/{uid} {
+      allow get: if googleUser() && request.auth.uid == uid;
+      allow create: if googleUser() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['active','invite'])
+        && request.resource.data.active == true
+        && request.resource.data.invite is string
+        && request.resource.data.invite.matches('^[a-f0-9]{64}$')
+        && get(/databases/$(database)/documents/invitations/$(request.resource.data.invite)).data.used == false
+        && getAfter(/databases/$(database)/documents/invitations/$(request.resource.data.invite)).data.usedBy == uid
+        && getAfter(/databases/$(database)/documents/invitations/$(request.resource.data.invite)).data.used == true;
+    }
+    match /invitations/{code} {
+      allow update: if googleUser() && code.matches('^[a-f0-9]{64}$')
+        && resource.data.used == false && resource.data.expiresAt > request.time
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['used','usedBy'])
+        && request.resource.data.used == true && request.resource.data.usedBy == request.auth.uid
+        && !exists(/databases/$(database)/documents/authorizedUsers/$(request.auth.uid))
+        && getAfter(/databases/$(database)/documents/authorizedUsers/$(request.auth.uid)).data.invite == code
+        && getAfter(/databases/$(database)/documents/authorizedUsers/$(request.auth.uid)).data.active == true;
+    }
+    match /users/{uid}/progress/{environment} {
+      allow read, create, update: if active() && request.auth.uid == uid && environment == 'test';
+    }
+  }
+}
