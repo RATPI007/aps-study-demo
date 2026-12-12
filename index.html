@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>APS Study</title><style>
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>APS Study V4</title><style>
 :root{color-scheme:dark;--bg:#101522;--panel:#1a2334;--muted:#a9b8d0;--accent:#65e1c5}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f1f5ff;font:16px system-ui,sans-serif}header{padding:24px max(20px,calc((100vw - 1060px)/2));background:#151e2e;border-bottom:1px solid #34435a}h1{margin:0;font-size:29px}small,p{color:var(--muted)}nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}button,select,input{font:inherit}button,select{border:1px solid #40516b;border-radius:10px;background:#26354a;color:#fff;padding:12px 16px;cursor:pointer}button:hover{border-color:var(--accent)}button.primary{background:var(--accent);color:#10251f;font-weight:700;border-color:transparent}button:disabled{opacity:.5;cursor:default}main{max-width:1060px;margin:auto;padding:24px 18px}h2{margin:0 0 16px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.panel{background:var(--panel);border:1px solid #31405a;border-radius:15px;padding:20px;margin-bottom:14px}.metric{font-size:34px;color:var(--accent);font-weight:750}.row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.bar{height:9px;background:#34435a;border-radius:10px;overflow:hidden;margin:8px 0}.bar i{display:block;background:var(--accent);height:100%}.opt{display:block;width:100%;text-align:left;margin:9px 0}.opt.sel{border:2px solid var(--accent);background:#24453f}.good{color:#8aebbc}.bad{color:#ffb0ae}.pill{font-size:13px;color:var(--accent);letter-spacing:.05em;text-transform:uppercase}.muted{color:var(--muted)}a{color:var(--accent)}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:10px;border-bottom:1px solid #34435a}label{display:block;margin:8px 0}select{max-width:100%}textarea{width:100%;min-height:140px;background:#101522;color:white;border:1px solid #40516b;padding:12px}footer{max-width:1060px;margin:auto;padding:16px;color:var(--muted);font-size:13px}@media(max-width:550px){main{padding:15px}header{padding:18px}button{padding:10px}td,th{padding:6px;font-size:13px}}
 
 .score-green{color:#22c55e}.score-yellow{color:#eab308}.score-orange{color:#f97316}.score-red{color:#ef4444}.score-none{color:var(--muted)}.bar i.score-green{background:#22c55e}.bar i.score-yellow{background:#eab308}.bar i.score-orange{background:#f97316}.bar i.score-red{background:#ef4444}
@@ -7,7 +7,7 @@
 .correction li {margin:.7rem 0}
 .correction li strong,.correction li span {display:block}
 .correction li span {color:var(--muted);margin-top:.2rem}
-body{padding-bottom:calc(90px + env(safe-area-inset-bottom,0px))}header{padding:16px 20px}nav{position:fixed;bottom:0;left:0;right:0;z-index:10;background:#151e2e;border-top:1px solid #34435a;margin:0;padding:8px 4px calc(8px + env(safe-area-inset-bottom,0px));justify-content:center;gap:4px}nav button{flex:1;max-width:180px;min-height:54px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;border:0;background:transparent;color:var(--muted);padding:6px 2px}nav button.active{background:#24453f;color:var(--accent)}nav svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.quiz-mode header,.quiz-mode footer{display:none}.quiz-mode{padding-bottom:0}.quiz-shell{max-width:700px;margin:auto}.quiz-shell .opt{min-height:56px;padding:16px}.quiz-action{position:sticky;bottom:0;background:var(--bg);padding:12px 0 calc(12px + env(safe-area-inset-bottom,0px));z-index:2}.quiz-action button{width:100%;min-height:52px}.answer-box{padding:12px;border-radius:12px;margin:10px 0}.answer-box.bad{background:#382630}.answer-box.good{background:#183a32}.correction{padding:14px;border:1px solid #40516b;border-radius:12px;margin:10px 0}.correction p{line-height:1.6}.menu-list button{width:100%;text-align:left;margin:6px 0;min-height:52px}</style><header><div class="pill">Espace de révision personnel</div><h1>APS Study <small style="font-size:12px;color:#eab308">V3</small></h1><nav id="nav"></nav></header><main id="app"></main><footer>APS Study V3 · Les données restent dans ce navigateur. Exportez une sauvegarde pour les transférer.</footer><script>
+body{padding-bottom:calc(90px + env(safe-area-inset-bottom,0px))}header{padding:16px 20px}nav{position:fixed;bottom:0;left:0;right:0;z-index:10;background:#151e2e;border-top:1px solid #34435a;margin:0;padding:8px 4px calc(8px + env(safe-area-inset-bottom,0px));justify-content:center;gap:4px}nav button{flex:1;max-width:180px;min-height:54px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;border:0;background:transparent;color:var(--muted);padding:6px 2px}nav button.active{background:#24453f;color:var(--accent)}nav svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.quiz-mode header,.quiz-mode footer{display:none}.quiz-mode{padding-bottom:0}.quiz-shell{max-width:700px;margin:auto}.quiz-shell .opt{min-height:56px;padding:16px}.quiz-action{position:sticky;bottom:0;background:var(--bg);padding:12px 0 calc(12px + env(safe-area-inset-bottom,0px));z-index:2}.quiz-action button{width:100%;min-height:52px}.answer-box{padding:12px;border-radius:12px;margin:10px 0}.answer-box.bad{background:#382630}.answer-box.good{background:#183a32}.correction{padding:14px;border:1px solid #40516b;border-radius:12px;margin:10px 0}.correction p{line-height:1.6}.menu-list button{width:100%;text-align:left;margin:6px 0;min-height:52px}</style><header><div class="pill">Espace de révision personnel</div><h1>APS Study <small style="font-size:.65em;color:#65e1c5">V4</small></h1><nav id="nav"></nav></header><main id="app"></main><footer>APS Study V4 · <span id="sync-indicator">Connexion requise</span></footer><script>
 const D={
   "topics": [
     "Premiers secours",
@@ -781,7 +781,7 @@ const D={
       "Poils, cheveux et ongles"
     ]
   ]
-};const $=s=>document.querySelector(s);const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const key='aps-study-develop-v2';
+};const $=s=>document.querySelector(s);const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const legacyKey='aps-study-develop-v2'; let key='aps-study-develop-v2-locked';
 function readProgress(){
   try {
     const data = JSON.parse(localStorage.getItem(key));
@@ -791,7 +791,7 @@ function readProgress(){
 }
 let S = readProgress() ?? {history:[],answers:[]};
 function save(){
-  try {localStorage.setItem(key,JSON.stringify(S)); return true;}
+  try {if(!cloudReady)return false;localStorage.setItem(key,JSON.stringify(S)); markDirty(); return true;}
   catch {return false;}
 }
 function updateProgress(change){
@@ -800,7 +800,7 @@ function updateProgress(change){
   return save();
 }
 let session=null,card=0,flipped=false,cardFilter='all',timer=null;
-const rotationKey=key+'-qcm-rotation';
+let rotationKey=key+'-qcm-rotation';
 function stats(t){let a=S.answers.filter(x=>x.t===t);return {n:a.length,c:a.filter(x=>x.ok).length}}function pct(c,n){return n?Math.round(100*c/n):0}function scoreClass(c,n){if(!n)return "score-none";const p=100*c/n;return p>=80?"score-green":p>=60?"score-yellow":p>=40?"score-orange":"score-red"}function shuffle(items){
   const shuffled=[...items];
   for(let i=shuffled.length-1;i>0;i--){
@@ -833,7 +833,7 @@ function selectQuestions(questions,count,adaptive=false){
     const order=(seen.get(a.id)??-1)-(seen.get(b.id)??-1);
     return order || (adaptive?priority[a.t]-priority[b.t]:0);
   }).slice(0,count);
-}function go(v){if(session&&session.active&&v!=='quiz'&&!confirm('Quitter la série en cours ? Les réponses de cette série seront perdues.'))return;if(v!=='quiz'){pauseQcmTime();session=null;clearInterval(timer);S=readProgress()??S};document.body.classList.remove('quiz-mode');navUpdate(v);({home,setup,errors,history,flash,courses,backup,revise,bilan,more,levels,tests}[v]||home)();window.scrollTo(0,0)}
+}function go(v){if(!cloudReady){gate();return;}if(session&&session.active&&v!=='quiz'&&!confirm('Quitter la série en cours ? Les réponses de cette série seront perdues.'))return;if(v!=='quiz'){if(v!=='backup')pendingGoogle=null;pauseQcmTime();session=null;clearInterval(timer);S=readProgress()??S};document.body.classList.remove('quiz-mode');navUpdate(v);({home,setup,errors,history,flash,courses,backup,revise,bilan,more,levels,tests}[v]||home)();window.scrollTo(0,0)}
 const tabs=[['home','Accueil','<path d="M3 10l9-7 9 7v10H3z M9 20v-7h6v7"/>'],['revise','Révision','<path d="M4 4h16v16H4z M8 9h8 M8 13h8 M8 17h4"/>'],['tests','Test','<path d="M5 4h14v17H5z M9 2h6v4H9z M8 13l3 3 5-6"/>'],['bilan','Bilan','<path d="M4 20V4 M4 20h16 M8 16v-5 M13 16V7 M18 16V4"/>'],['more','Plus','<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>']];
 function navUpdate(v){let group=['setup','revise','levels'].includes(v)?'revise':['errors','history','bilan'].includes(v)?'bilan':['flash','courses','backup','more'].includes(v)?'more':v;$('#nav').innerHTML=tabs.map(([id,label,svg])=>`<button class="${group===id?'active':''}" ${group===id?'aria-current="page"':''} onclick="go('${id}')"><svg aria-hidden="true" viewBox="0 0 24 24">${svg}</svg>${label}</button>`).join('')}
 const levelGroups=[[1,12,13,15,17,21,23,24,29,31,33,35,36],[6,7,9,11,14,16,18,19,20,25,26,27,28,32,34],[2,3,4,5,8,10,22,30]];
@@ -1048,4 +1048,102 @@ function errors(){let last=new Map();S.answers.filter(r=>r.id).forEach(r=>last.s
 function history(){ $('#app').innerHTML=`<h2>Historique</h2><div class="panel"><table><thead><tr><th>Session</th><th>Score</th><th>Temps QCM</th><th>Date</th></tr></thead><tbody>${[...S.history].reverse().map(h=>`<tr><td>${esc(h.title)}</td><td class="${scoreClass(h.score,h.total)}">${h.score}/${h.total} (${pct(h.score,h.total)} %)</td><td>${Number.isSafeInteger(h.qcmMs)&&h.qcmMs>=0?formatQcmTime(h.qcmMs):'—'}</td><td>${h.imported?'Import vérifié':new Date(h.date).toLocaleDateString('fr-CH')}</td></tr>`).join('')}</tbody></table></div>`}
 function flash(){let a=D.cards.filter(c=>cardFilter==='all'||cardFilter==='aps3'&&c[0]<12||cardFilter==='aps1'&&c[0]>=12||String(c[0])===cardFilter);card=card%a.length;let c=a[card];$('#app').innerHTML=`<h2>Flashcards</h2><select id="cf" onchange="cardFilter=this.value;card=0;flipped=false;flash()">${topicOpts()}</select><div class="panel" style="margin-top:15px;text-align:center;min-height:180px"><small>${card+1}/${a.length} · ${esc(D.topics[c[0]])}</small><h2 style="margin:25px 0">${esc(flipped?c[2]:c[1])}</h2><button onclick="flipped=!flipped;flash()">${flipped?'Masquer':'Retourner'}</button></div><button onclick="card++;flipped=false;flash()">Suivante →</button>`;$('#cf').value=cardFilter}
 function courses(){ $('#app').innerHTML=`<h2>Mes cours</h2><div class="panel"><p>Les fiches s’ouvrent dans un nouvel onglet.</p><p><a href="APS3.pdf" target="_blank">APS3 – fiches enrichies (12 chapitres)</a></p><p><a href="APS1.pdf" target="_blank">APS1 – fiches de révision (4 chapitres)</a></p></div><div class="grid">${D.topics.map((t,i)=>`<div class="panel"><span class="pill">${i<12?'APS3':'APS1'}</span><h3>${esc(t)}</h3><a href="${i<12?'APS3':'APS1'}.pdf#page=${(i<12?i:i-12)*2+1}" target="_blank">Lire la fiche</a></div>`).join('')}</div>`}
-function backup(){ $('#app').innerHTML=`<h2>Sauvegarde</h2><div class="panel"><p>Les résultats sont sauvegardés localement. Pour changer de navigateur ou d’appareil, exportez puis importez ce fichier.</p><button class="primary" onclick="exportData()">Exporter mes progrès</button><p><label>Importer une sauvegarde JSON (remplace les résultats locaux)</label><input type="file" accept=".json,application/json" onchange="importData(this.files[0])"></p></div>`}function exportData(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:'application/json'}));a.download='aps-study-progres.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}async function importData(f){if(!f)return;try{let x=JSON.parse(await f.text());if(!Array.isArray(x.history)||!Array.isArray(x.answers)||!x.history.every(h=>typeof h.title==='string'&&Number.isInteger(h.score)&&Number.isInteger(h.total)&&h.score>=0&&h.total>=h.score)||!x.answers.every(a=>Number.isInteger(a.t)&&a.t>=0&&a.t<16&&typeof a.ok==='boolean'&&(!a.id||D.qs.some(q=>q.id===a.id)||exercises.some(q=>q.id===a.id)&&Array.isArray(a.chosen))))throw Error();if(x.qcmTimeByDay!==undefined && (!x.qcmTimeByDay || typeof x.qcmTimeByDay!=='object' || Array.isArray(x.qcmTimeByDay) || !Object.entries(x.qcmTimeByDay).every(([day,ms])=>/^\d{4}-\d{2}-\d{2}$/.test(day)&&Number.isSafeInteger(ms)&&ms>=0)))throw Error();if(confirm('Remplacer les résultats actuels ?')){S=x;if(!save())alert('Sauvegarde locale indisponible.');home()}}catch{alert('Sauvegarde invalide.')}}home();</script></html>
+let pendingGoogle=null;
+let cloud=null,cloudUser=null,cloudAuthorized=false,cloudReady=false,cloudVersion=0,cloudBusy=false,cloudMessage='',cloudLoading=null,dirty=false,syncTimer=null,syncTask=null,blocked=false;
+const emptyProgress=()=>({history:[],answers:[]});
+const stateKey=()=>key+'-sync';
+function setStatus(msg){cloudMessage=msg;const el=$('#cloud-status');if(el)el.textContent=msg;const foot=$('#sync-indicator');if(foot)foot.textContent=msg;}
+function gate(){
+  $('#nav').innerHTML='';document.body.classList.remove('quiz-mode');
+  $('#app').innerHTML='<h2>Bienvenue dans APS Study</h2>'+testBackupPanel()+'<p>Connectez-vous pour retrouver vos progrès personnels.</p>';
+}
+function warmCloud(){
+  if(cloud||cloudLoading)return;
+  cloudLoading=import('./firebase-sync.js?v=4-prod-1').then(m=>m.createSync({
+    apiKey:'AIzaSyA-WBiZuJsC_gSIJu8hwx_1P6OJ3W-aERc',
+    authDomain:'aps-study-89baa.firebaseapp.com',projectId:'aps-study-89baa',
+    storageBucket:'aps-study-89baa.firebasestorage.app',messagingSenderId:'726729584692',
+    appId:'1:726729584692:web:000752ad42e8c703e81a61'
+  })).then(c=>{cloud=c;gate();c.observe(user=>{if(!cloudBusy&&!cloudReady&&user)cloudAction(()=>acceptUser(user));});}).catch(()=>{setStatus('Chargement Firebase impossible. Actualisez la page.');}).finally(()=>{cloudLoading=null;});
+}
+async function cloudAction(action){
+  if(cloudBusy)return;cloudBusy=true;
+  try{await action();}catch(e){setStatus(e.message||'Opération impossible.');}finally{cloudBusy=false;}
+}
+async function acceptUser(user){
+  cloudUser=user;cloudAuthorized=false;gate();
+  cloudAuthorized=await cloud.authorized();
+  if(cloudAuthorized)await openAccount();else{setStatus('Invitation requise.');gate();}
+}
+function loginCloud(){return cloudAction(async()=>{if(!cloud)return;const r=await cloud.login();await acceptUser(r.user);});}
+function inviteCloud(){const code=$('#cloud-code')?.value||'';return cloudAction(async()=>{
+  await cloud.redeem(code);cloudAuthorized=await cloud.authorized();if(!cloudAuthorized)throw Error('Compte non autorisé');await openAccount();
+});}
+function readLocal(k){try{return JSON.parse(localStorage.getItem(k));}catch{return null;}}
+function persistMeta(){localStorage.setItem(stateKey(),JSON.stringify({version:cloudVersion,dirty}));}
+async function openAccount(){
+  if(!cloudAuthorized||!cloudUser)return;
+  key=legacyKey+'-uid-'+cloudUser.uid;rotationKey=key+'-qcm-rotation';
+  const local=readLocal(key),meta=readLocal(stateKey()),remote=await cloud.load();
+  if(remote.progress!==null&&!validProgress(remote.progress))throw Error('Sauvegarde distante invalide.');
+  if(local&&!validProgress(local))throw Error('Sauvegarde locale invalide.');
+  blocked=false;dirty=false;cloudVersion=remote.version;
+  if(meta?.dirty&&local){
+    S=local;dirty=true;
+    if(meta.version!==remote.version){blocked=true;cloudVersion=meta.version;}
+  }else if(remote.progress!==null){S=remote.progress;}
+  else if(local){S=local;dirty=true;}
+  else{
+    const legacy=readLocal(legacyKey);
+    S=emptyProgress();
+    if(validProgress(legacy)&&(legacy.history.length||legacy.answers.length||Object.keys(legacy.qcmTimeByDay||{}).length)&&!localStorage.getItem(legacyKey+'-claimed')){
+      if(confirm('Importer les anciens progrès dans le compte '+cloudUser.email+' ? Faites-le uniquement si ces progrès vous appartiennent.')){
+        S=legacy;dirty=true;
+        localStorage.setItem(key,JSON.stringify(S));persistMeta();localStorage.setItem(legacyKey+'-claimed',cloudUser.uid);
+      }
+    }
+  }
+  localStorage.setItem(key,JSON.stringify(S));persistMeta();cloudReady=true;
+  setStatus(blocked?'Conflit de sauvegarde : exportez vos progrès avant de restaurer.':dirty?'Sauvegarde en attente':'Progrès synchronisés');
+  go('home');if(dirty&&!blocked)scheduleSync();
+}
+function markDirty(){dirty=true;try{persistMeta();}catch(e){setStatus('Impossible de mémoriser l’état de synchronisation.');return;}scheduleSync();}
+function scheduleSync(){if(!cloudReady||blocked)return;clearTimeout(syncTimer);syncTimer=setTimeout(syncNow,1200);}
+async function syncNow(){
+  if(syncTask)return syncTask;
+  if(!cloudReady||blocked||!dirty)return;
+  const snapshot=JSON.stringify(readProgress()??S),account=cloudUser.uid;
+  syncTask=(async()=>{try{
+    cloudVersion=await cloud.save(JSON.parse(snapshot),cloudVersion);
+    if(cloudUser?.uid!==account)return;
+    dirty=JSON.stringify(readProgress()??S)!==snapshot;persistMeta();
+    setStatus(dirty?'Sauvegarde en attente':'Sauvegarde automatique effectuée');
+  }catch(e){if(String(e.message).includes('Conflit'))blocked=true;setStatus(blocked?'Conflit : exportez vos progrès puis restaurez.':'Sauvegarde locale conservée. Synchronisation en attente.');}
+  finally{syncTask=null;if(dirty&&!blocked&&cloudReady) {clearTimeout(syncTimer);syncTimer=setTimeout(syncNow,10000);}}})();
+  return syncTask;
+}
+window.addEventListener('online',()=>{if(dirty)scheduleSync();});
+function saveCloud(){return syncNow();}
+function loadCloud(){return cloudAction(async()=>{
+  if(syncTask)await syncTask;
+  const remote=await cloud.load();if(!validProgress(remote.progress))throw Error('Aucune sauvegarde distante valide.');
+  if(!confirm('Remplacer les progrès de cet appareil ? Exportez-les auparavant.'))return;
+  clearTimeout(syncTimer);S=remote.progress;localStorage.setItem(key,JSON.stringify(S));cloudVersion=remote.version;dirty=false;blocked=false;persistMeta();setStatus('Sauvegarde restaurée.');
+});}
+function logoutCloud(){return cloudAction(async()=>{
+  pauseQcmTime();await syncNow();
+  if(dirty&&!confirm('Des progrès ne sont pas synchronisés. Ils restent enregistrés sur cet appareil. Se déconnecter ?'))return;
+  await cloud.logout();clearTimeout(syncTimer);clearInterval(timer);session=null;cloudReady=false;cloudUser=null;cloudAuthorized=false;dirty=false;blocked=false;key='aps-study-develop-v2-locked';rotationKey=key+'-qcm-rotation';S=emptyProgress();cloudMessage='Déconnecté.';gate();
+});}
+function testBackupPanel(){
+  return '<section class="panel"><h3>Connexion Google · V4</h3>'+
+  (!cloudUser?(cloud?'<button onclick="loginCloud()">Se connecter avec Google</button>':'<button disabled>Chargement de Google…</button>'):
+  '<p>'+esc(cloudUser.email||'Compte Google')+'</p>'+
+  (cloudReady?'<p>Sauvegarde automatique activée.</p><button onclick="saveCloud()">Synchroniser maintenant</button> <button onclick="loadCloud()">Restaurer</button>':
+  cloudAuthorized?'<button onclick="cloudAction(openAccount)">Réessayer la synchronisation</button>':
+  '<label for="cloud-code">Code d’invitation</label><input id="cloud-code" type="password" autocomplete="off"><button onclick="inviteCloud()">Activer le compte</button>')+
+  ' <button onclick="logoutCloud()">Déconnexion</button>')+
+  '<p id="cloud-status" role="status">'+esc(cloudMessage)+'</p></section>';
+}
+function validProgress(x){if(!x)return false;if(!Array.isArray(x.history)||!Array.isArray(x.answers)||!x.history.every(h=>typeof h.title==='string'&&Number.isInteger(h.score)&&Number.isInteger(h.total)&&h.score>=0&&h.total>=h.score)||!x.answers.every(a=>Number.isInteger(a.t)&&a.t>=0&&a.t<16&&typeof a.ok==='boolean'&&(!a.id||D.qs.some(q=>q.id===a.id)||exercises.some(q=>q.id===a.id)&&Array.isArray(a.chosen))))return false;if(x.qcmTimeByDay!==undefined && (!x.qcmTimeByDay || typeof x.qcmTimeByDay!=='object' || Array.isArray(x.qcmTimeByDay) || !Object.entries(x.qcmTimeByDay).every(([day,ms])=>/^\d{4}-\d{2}-\d{2}$/.test(day)&&Number.isSafeInteger(ms)&&ms>=0)))return false;return true;}
+function backup(){ if(!cloudReady){gate();return;} $('#app').innerHTML=`<h2>Sauvegarde</h2>${testBackupPanel()}<div class="panel"><p>Les résultats sont sauvegardés automatiquement dans votre compte et localement. L’export JSON reste disponible.</p><button class="primary" onclick="exportData()">Exporter mes progrès</button><p><strong>Copie de sécurité GitHub (manuelle)</strong></p><p>1. Exportez le fichier JSON daté ci-dessus. 2. Connectez-vous à GitHub et déposez-le dans un dossier de sauvegarde du dépôt privé APS, uniquement si vous acceptez que ses collaborateurs puissent lire vos résultats. Ne déposez jamais ce fichier dans le dépôt public aps-study-demo. 3. Vérifiez que le fichier est présent avant de supprimer une copie locale.</p><p><a href="https://github.com/RATPI007/--tude-APS" target="_blank" rel="noopener noreferrer">Ouvrir le dépôt privé APS</a></p><p>L’export manuel reste disponible. Les sauvegardes de production et de test sont séparées.</p><p><label>Importer une sauvegarde JSON (remplace les résultats locaux)</label><input type="file" accept=".json,application/json" onchange="importData(this.files[0])"></p></div>`}function exportData(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:'application/json'}));a.download='aps-study-develop-v2-progres-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}async function importData(f){if(!f)return;try{let x=JSON.parse(await f.text());if(!validProgress(x))throw Error();if(confirm('Remplacer les résultats actuels ?')){S=x;if(!save())alert('Sauvegarde locale indisponible.');home()}}catch{alert('Sauvegarde invalide.')}}gate();warmCloud();</script></html>
