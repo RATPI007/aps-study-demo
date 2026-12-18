@@ -1,5 +1,17 @@
 [
   {
+    "release": 70,
+    "date": "2026-12-18",
+    "origin": "HK",
+    "title": "Nouveau parcours Intelligence artificielle",
+    "items": [
+      "Huit modules en cartes, cinq notions par module, navigation Précédent/Suivant et exemples de prompts.",
+      "240 situations de QCM : 10 questions par module, validation à 80 %, corrections et notions à revoir.",
+      "Examen final de 25 questions, historique des tentatives, modes étudiant et essai HK sans écriture sur le profil étudiant.",
+      "Conservation des anciennes expériences et données existantes."
+    ]
+  },
+  {
     "release": 69,
     "date": "2026-12-18",
     "origin": "HK",
