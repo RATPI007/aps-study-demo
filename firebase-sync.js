@@ -24,6 +24,7 @@ export async function createSync(config) {
       catch(err){const existing=await getDocFromServer(ref).catch(()=>null),d=existing?.data();if(!d||d.createdBy!==owner||Object.keys(data).some(k=>d[k]!==data[k]))throw err;}
       if(uid()!==owner)throw Error('Compte modifié');
     },
+    async calendarToken(){const owner=uid();const token=await auth.currentUser.getIdToken();if(uid()!==owner)throw Error('Compte modifié');return token;},
     observe: callback=>onAuthStateChanged(auth,callback),
     login:()=>signInWithPopup(auth,new GoogleAuthProvider()),
     logout:()=>signOut(auth),
