@@ -25,7 +25,7 @@ async function target63(owner){
 const storage53=()=>{let p,s;try{p=localStorage}catch{}try{s=sessionStorage}catch{}return [p,s]};
 function titleFor(id){const [i,j]=id.split('-').map(Number);return V32_GROUPS[i]?.[2]?.[j]?.split('|')[0]||null;}
 const status53={done:'Terminée',todo:'À faire',doing:'En cours',waiting:'En attente',blocked:'Bloquée',na:'Non applicable',confirm:'À confirmer'};
-const mirror53=p=>projectStudent(p,V32_GROUPS,V35_LESSONS,a29ISO(new Date()),[...a37Official,a42ResourceTask],a29Occurs);
+const mirror53=p=>({...projectStudent(p,V32_GROUPS,V35_LESSONS,a29ISO(new Date()),[...a37Official,a42ResourceTask],a29Occurs),ai70:window.apsIA70.summary(p)});
 function aiLabel53(m){try{return ai51(a29ISO(new Date()),m.coaching,m.aiDone,m.ai.length)[0]}catch{return 'Activité à actualiser'}}
 function timeLabel61(t){if(!t||!Number.isFinite(t.ms))return 'Non chronométré';return duration49(t.ms)}
 function aiMarkup53(m,detail=false){
@@ -159,11 +159,11 @@ function bindCarousel69(host,count){
  const timer=setInterval(()=>{if(!section.isConnected){clearInterval(timer);return}if(paused||Date.now()<until||document.hidden||document.querySelector('dialog[open]')||section.matches(':hover')||section.contains(document.activeElement))return;move(index+1)},7000);
 }
 function homeMarkup55(m,quote,who,mirror){
- const today=a29ISO(new Date()),[label,color]=ai51(today,m.coaching,m.aiDone,m.ai.length),counts=[['current','calendar','green','Aujourd’hui'],['late','target','orange','En retard'],['missing','book','blue','Manquants']];
+ const ai=m.ai70,today=a29ISO(new Date()),days=ai.last?Math.max(0,gap51(today,a29ISO(new Date(ai.last)))):null,label=ai.done===8?'Parcours terminé':days===null?'À commencer':days===0?'Actif aujourd’hui':'Dernière activité il y a '+days+' j',counts=[['current','calendar','green','Aujourd’hui'],['late','target','orange','En retard'],['missing','book','blue','Manquants']];
  const rows=homePriorityRows69(m,today);
  const cards=[['tasks','blue','Mes tâches','tasks33'],['target','green','Objectifs','goals33'],['formation','purple','Formation','formation'],['review','orange','Mon bilan','review33']];
  const priority=carouselMarkup69(rows);
- return '<div class="home66"><div class="v33greeting"><h2>Salam '+esc(who)+' !</h2><small>'+esc(new Date().toLocaleDateString('fr-CH',{weekday:'long',day:'numeric',month:'long'}))+'</small></div>'+(quote?'<div class="home66quote">'+quote+'<button type="button" data-h55="quote" aria-label="Lire le rappel du jour">ⓘ</button></div>':'')+'<section class="v33list v43ia"><button class="v33row" data-h55="ai">'+v33Icon('sparkles','purple')+'<span class="v33label"><strong>Intelligence artificielle</strong><small>'+m.aiDone+'/'+m.ai.length+' apprentissages · '+esc(label)+'</small><span class="v43bar"><i style="width:'+Math.round(100*m.aiDone/Math.max(1,m.ai.length))+'%"></i></span></span><span class="v33chevron">›</span></button></section><div class="v43counts">'+counts.map(([k,i,c,l])=>'<button data-h55="'+k+'">'+v33Icon(i,c)+'<strong>'+m[k].length+'</strong><small>'+l+'</small></button>').join('')+'</div>'+priority+'<div class="home66shortcuts">'+cards.map(([i,c,t,v])=>'<button class="v33tile" data-h55="'+v+'">'+v33Icon(i,c)+'<strong>'+esc(t)+'</strong></button>').join('')+'</div></div><dialog id="v43dialog" aria-label="Résumé"></dialog>';
+ return '<div class="home66"><div class="v33greeting"><h2>Salam '+esc(who)+' !</h2><small>'+esc(new Date().toLocaleDateString('fr-CH',{weekday:'long',day:'numeric',month:'long'}))+'</small></div>'+(quote?'<div class="home66quote">'+quote+'<button type="button" data-h55="quote" aria-label="Lire le rappel du jour">ⓘ</button></div>':'')+'<section class="v33list v43ia"><button class="v33row" data-h55="ai">'+v33Icon('sparkles','purple')+'<span class="v33label"><strong>Intelligence artificielle</strong><small>'+ai.done+'/'+ai.total+' modules validés · '+esc(label)+'</small><span class="v43bar"><i style="width:'+Math.round(100*ai.done/ai.total)+'%"></i></span></span><span class="v33chevron">›</span></button></section><div class="v43counts">'+counts.map(([k,i,c,l])=>'<button data-h55="'+k+'">'+v33Icon(i,c)+'<strong>'+m[k].length+'</strong><small>'+l+'</small></button>').join('')+'</div>'+priority+'<div class="home66shortcuts">'+cards.map(([i,c,t,v])=>'<button class="v33tile" data-h55="'+v+'">'+v33Icon(i,c)+'<strong>'+esc(t)+'</strong></button>').join('')+'</div></div><dialog id="v43dialog" aria-label="Résumé"></dialog>';
 }
 function homeTasks69(host,m,k,mirror){
  const d=host.querySelector('#v43dialog'),items=m[k]||[];if(!d)return;
@@ -181,7 +181,7 @@ function bindHome55(host,m,mirror){
   if(mirror&&k==='priority'){const r=priorities[Number(b.dataset.i)];if(r?.i!==undefined)return mirrorDirectTask65({kind:'coaching',id:r.i+'-'+r.j});const x=m.events.find(x=>x.id===r?.id);if(x)return mirrorDirectTask65({kind:'events',id:x.id});return mirrorPage55('tasks33')}
   if(mirror){if(k==='priority'||k==='ai'||['current','late','missing'].includes(k))return mirrorPage55(k==='ai'?'digital33':k==='priority'?'tasks33':k);
    return mirrorPage55(k==='next'?'agenda':k)}
-  if(k==='ai')return v43OpenCategory(8);
+  if(k==='ai')return go('digital33');
   if(['current','late','missing'].includes(k))return v43Popup(k);
   if(k==='next')return v43Next();
   if(k==='priority'){const r=priorities[Number(b.dataset.i)];if(r?.i!==undefined)return v43OpenCategory(r.i,r.j);const x=m.events.find(x=>x.id===r?.id);if(x)return open47(x.id);return go('tasks33')}
@@ -361,7 +361,7 @@ function mirrorPage55(view,refresh=false){
  if(view==='bilan'){body.innerHTML=resultsBody55(m.events,m.grades,remote55,mirrorTab55,false);for(const b of body.querySelectorAll('[data-results55]'))b.onclick=()=>{mirrorTab55=b.dataset.results55;mirrorPage55('bilan',false)};return}
  let content='';
  if(view==='tasks33'){mirrorTasks65(body,m);return}
- if(view==='digital33')content='<section class="v33list">'+aiMarkup53(m,true)+'</section>';
+ if(view==='digital33'){window.apsIA70.render(body,remote55,true);return}
  else if(['current','late','missing'].includes(view))content='<section class="v33list">'+items53(m[view])+'</section>';
  else if(view==='formation'){const f=m.formation;content='<section class="v33list">'+[['name','Formation'],['school','Établissement'],['location','Lieu'],['start','Début'],['end','Fin'],['schedule','Horaires'],['program','Programme'],['objectives','Objectifs'],['documents','Documents'],['evaluation','Évaluation']].map(([k,l])=>'<div class="v33row"><span class="v33label"><strong>'+l+'</strong><small>'+esc(f[k]||'À renseigner')+'</small></span></div>').join('')+'</section>'}
  else if(view==='goals33')content='<section class="v33list"><p>Objectif quotidien : '+esc(m.goal.goal||45)+' min de QCM</p>'+Object.entries(m.weeklyGoals).filter(([k,v])=>Number.isFinite(v)).map(([k,v])=>'<p>'+esc(k)+' · '+v+' min</p>').join('')+'</section>';
