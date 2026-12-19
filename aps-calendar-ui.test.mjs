@@ -6,13 +6,14 @@ import {webcrypto} from 'node:crypto';
 const core=fs.readFileSync(new URL('aps-calendar-core.js',import.meta.url),'utf8'),ui=fs.readFileSync(new URL('aps-calendar-ui.js',import.meta.url),'utf8'),index=fs.readFileSync(new URL('index.html',import.meta.url),'utf8');
 const url='https://horaires.ecolelasource.ch/Telechargements/ical/Edt_Demo.ics?version=2026.5.9&icalsecurise='+'b'.repeat(64)+'&param=abcd';
 const key='aps-study-calendar-subscription:synthetic-account';
+const endpoint='https://aps-calendar-relay.fixture.workers.dev/calendar';
 const text=(title)=>['BEGIN:VCALENDAR','VERSION:2.0','BEGIN:VEVENT','UID:test-only','DTSTART:20270110T080000Z','DTEND:20270110T093000Z','SUMMARY:'+title,'END:VEVENT','END:VCALENDAR',''].join('\r\n');
-function harness(){
+function harness(relay=endpoint){
   const db=new Map([[key,JSON.stringify({url})]]);
   const summary={textContent:''},state={feed:text('Cours de test'),failed:false,calls:0,rerenders:0,account:'synthetic-account',beforeFetch:null};
   const original={history:[{title:'QCM test',score:1,total:2}],answers:[],v28Records:{events:[{id:'native',rev:'a',at:'2026-12-18T00:00:00Z',deleted:false,data:{title:'Tâche non modifiée',date:'2027-01-10',kind:'Révision'}}]}};
-  const ctx=vm.createContext({console,crypto:webcrypto,URL,TextEncoder,Intl,Date,Response,AbortController,setTimeout,clearTimeout,setInterval:()=>{},document:{hidden:false,querySelectorAll:()=>[],querySelector:()=>null,addEventListener:()=>{}},window:{addEventListener:()=>{}},localStorage:{getItem:k=>db.get(k)||null,setItem:(k,v)=>db.set(k,v),removeItem:k=>db.delete(k)},cloudReady:true,cloudUser:{uid:state.account},cloud:{calendarToken:async()=> 'synthetic-token'},currentView:'agenda',session:null,blocked:false,S:structuredClone(original),$:s=>s==='#aps-ical-summary'?summary:null,esc:s=>String(s),a29ISO:d=>d.toISOString().slice(0,10),v28Id:()=>webcrypto.randomUUID(),agenda:()=>state.rerenders++,
-    fetch:async(endpoint,opts)=>{state.calls++;assert.equal(endpoint,'https://europe-west1-aps-study-89baa.cloudfunctions.net/apsCalendarRelay');assert.equal(opts.headers.Authorization,'Bearer synthetic-token');assert.equal(JSON.parse(opts.body).url,url);if(state.beforeFetch)await state.beforeFetch();return new Response(state.feed,{status:state.failed?502:200,headers:{'Content-Type':'text/calendar'}})}
+  const ctx=vm.createContext({console,apsCalendarRelayUrl:relay,crypto:webcrypto,URL,TextEncoder,Intl,Date,Response,AbortController,setTimeout,clearTimeout,setInterval:()=>{},document:{hidden:false,querySelectorAll:()=>[],querySelector:()=>null,addEventListener:()=>{}},window:{addEventListener:()=>{}},localStorage:{getItem:k=>db.get(k)||null,setItem:(k,v)=>db.set(k,v),removeItem:k=>db.delete(k)},cloudReady:true,cloudUser:{uid:state.account},cloud:{calendarToken:async()=> 'synthetic-token'},currentView:'agenda',session:null,blocked:false,S:structuredClone(original),$:s=>s==='#aps-ical-summary'?summary:null,esc:s=>String(s),a29ISO:d=>d.toISOString().slice(0,10),v28Id:()=>webcrypto.randomUUID(),agenda:()=>state.rerenders++,
+    fetch:async(target,opts)=>{state.calls++;assert.equal(target,endpoint);assert.equal(opts.headers.Authorization,'Bearer synthetic-token');assert.equal(JSON.parse(opts.body).url,url);if(state.beforeFetch)await state.beforeFetch();return new Response(state.feed,{status:state.failed?502:200,headers:{'Content-Type':'text/calendar'}})}
   });
   ctx.readProgress=()=>ctx.S;ctx.a29Rows=()=>ctx.S.v28Records.events;ctx.updateProgress=fn=>{fn(ctx.S);return true};
   vm.runInContext(core,ctx);vm.runInContext(ui,ctx);
@@ -56,3 +57,5 @@ test('production markup includes course filter, read-only event details, and no 
   assert.match(index,/if\(window\.apsCalendarCore\?\.managed\(existing\)\)return/);
   assert.ok(index.includes("!linked?'<button type=\"button\" onclick=\"a30EditEvent()\">Modifier"));
 });
+
+test('without configured relay no token or calendar link is transmitted',async()=>{const {ctx,state,original}=harness('');await ctx.apsCalendar.syncNow();assert.equal(state.calls,0);assert.deepEqual(ctx.S,original);});

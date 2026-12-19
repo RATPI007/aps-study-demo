@@ -1,7 +1,7 @@
 /* La Source subscription: credentials stay in per-account browser storage, not in cloud progress. */
 (function(root){
   'use strict';
-  const core=root.apsCalendarCore,RELAY='https://europe-west1-aps-study-89baa.cloudfunctions.net/apsCalendarRelay';
+  const core=root.apsCalendarCore,RELAY=/^https:\/\/[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev\/calendar$/.test(root.apsCalendarRelayUrl||'')?root.apsCalendarRelayUrl:'';
   const INTERVAL=15*60*1000, RETRY=5*60*1000, pending=new Map();
   const owner=()=>cloudReady&&cloudUser?.uid||null;
   const storageKey=uid=>'aps-study-calendar-subscription:'+uid;
@@ -14,6 +14,7 @@
   function dateLabel(ms){return new Date(ms).toLocaleString('fr-CH',{timeZone:'Europe/Zurich',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});}
   function status(uid){
     const c=config(uid);
+    if(!RELAY)return 'Relais de calendrier non configuré.';
     if(!c.url)return 'Non configuré sur cet appareil';
     if(blocked)return 'Conflit de sauvegarde : actualisation suspendue.';
     if(pending.has(uid))return 'Synchronisation en cours…';
@@ -75,7 +76,7 @@
   }
   function syncNow(automatic=false){
     const uid=owner(),c=config(uid);
-    if(!uid||!c.url||currentView!=='agenda'||session?.active||document.hidden||blocked)return;
+    if(!RELAY||!uid||!c.url||currentView!=='agenda'||session?.active||document.hidden||blocked)return;
     if(pending.has(uid))return pending.get(uid);
     if(automatic&&(Date.now()-(c.lastAttempt||0)<RETRY||Date.now()-(c.lastSuccess||0)<INTERVAL))return;
     try{write(uid,{...c,lastAttempt:Date.now(),error:''});}catch{const el=$('#aps-ical-summary');if(el)el.textContent='Stockage local indisponible.';return;}

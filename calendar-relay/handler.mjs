@@ -9,7 +9,7 @@ export function validateSource(raw){
     return u.href;
   }catch{throw Error('invalid-source');}
 }
-async function boundedCalendar(response){
+export async function boundedCalendar(response){
   if(!response.ok||!/^text\/calendar(?:\s*;|$)/i.test(response.headers.get('content-type')||'')||Number(response.headers.get('content-length')||0)>MAX_BYTES||!response.body)throw Error('upstream');
   const reader=response.body.getReader(),chunks=[];let size=0;
   try{
