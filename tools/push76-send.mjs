@@ -24,6 +24,6 @@ const result=await run76({
   window:Number(process.env.WINDOW_MIN||20)*60000,
   dry:process.env.DRY_RUN==='1',
   stamp:()=>FieldValue.serverTimestamp(),
-  send:(sub,m)=>webpush.sendNotification(sub,JSON.stringify(m),{TTL:3600,urgency:'high',topic:m.key.replace(/[^A-Za-z0-9_-]/g,'').slice(-32)})
+  send:(sub,m)=>webpush.sendNotification(sub,JSON.stringify(m),{TTL:3600,urgency:'high'})
 });
 if(result.failed&&!result.total)process.exitCode=1;
