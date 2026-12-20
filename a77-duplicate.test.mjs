@@ -25,5 +25,5 @@ test('a29Rows masque la copie importée sans effacer de données',()=>{
 test('V77 : temps de travail — fichiers valides et total attendu',()=>{
  const a=JSON.parse(fs.readFileSync(new URL('./temps-travail.json',import.meta.url),'utf8')),h=JSON.parse(fs.readFileSync(new URL('./release-history.json',import.meta.url),'utf8'));
  const total=a.avant+h.reduce((s,r)=>s+(Number(r.hours)||0),0);
- assert.ok(total>=41.5&&Number.isFinite(total));assert.match(html,/v77-hours\.js\?v=77/);
+ assert.ok(total>=41.5&&Number.isFinite(total));assert.match(html,/v77-hours\.js\?v=\d+/);
 });

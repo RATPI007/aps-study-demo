@@ -7,6 +7,8 @@ export function shiftDay76(day,n){const d=new Date(day+'T12:00:00Z');d.setUTCDat
 export function minutes76(t){if(!/^\d{2}:\d{2}$/.test(t||''))return null;const [h,m]=t.split(':').map(Number);return h*60+m}
 export function duration76(d){const a=minutes76(d.time),b=minutes76(d.endTime);return a!==null&&b!==null&&b>a?b-a:0}
 // A slot is a dated, timed, one-off agenda entry the student can report on.
+// Titre sans la liste des experts ajoutée par l'import de l'école.
+export function cleanTitle83(t){t=String(t||'').trim();const parts=t.split(/\s+-\s+|\s+-$/).map(x=>x.trim()).filter(Boolean);return parts.length>2&&parts.slice(2).some(x=>x.includes(','))?parts.slice(0,2).join(' - '):t.replace(/\s+-$/,'')}
 export function isSlot76(x){
  const d=x?.data||{};
  return !!d.date&&!d.allDay&&minutes76(d.time)!==null&&!d.pending48&&(!d.repeat||d.repeat==='none')&&!excluded76.has(d.kind)&&!String(x.id||'').startsWith('official-')&&!d.resourceTask;

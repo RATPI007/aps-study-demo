@@ -1,5 +1,111 @@
 [
   {
+    "release": 88,
+    "date": "2026-12-19",
+    "origin": "HK",
+    "hours": 0.5,
+    "title": "Journal HK : vraie supervision de l’activité de Youssef",
+    "items": [
+      "Journal HK refait : l’onglet « Activité » montre seulement l’activité de Youssef (ouvertures de l’app, écrans consultés, QCM terminés, temps passé), sans tâches ni actions.",
+      "En haut : dernière activité, jours actifs, temps dans l’app et nombre de sessions sur 7 jours, puis une barre par jour ; toucher un jour affiche ses sessions, toucher une session affiche les écrans visités avec l’heure et la durée.",
+      "Suivi du jour et Dérogations : plus d’effet de zoom en changeant d’onglet ; chaque onglet tient sur l’écran, avec des pages fixes."
+    ]
+  },
+  {
+    "release": 87,
+    "date": "2026-12-19",
+    "origin": "HK",
+    "hours": 0.5,
+    "title": "« Faire maintenant » sur les tâches demandées",
+    "items": [
+      "Fiche d’une tâche demandée : nouveau bouton « ▶ Faire maintenant ». Il ouvre pendant 30 min seulement ce dont la tâche a besoin : l’Agenda au bon jour (Mettre à jour, Ajouter à l’agenda, Compléter), Étudier (Apprendre / Réviser) ou toute l’app (Autre action).",
+      "Un bandeau rouge « Tâche en cours : … · Répondre › » ramène à la fiche pour répondre (date, commentaire ou « C’est fait »).",
+      "Dès que la tâche est traitée, le bandeau disparaît et tous les menus se rouvrent ; les autres menus restent fermés pendant le travail.",
+      "Testé pour les 5 types de tâche, dont « changer les horaires de lundi » (Agenda ouvert sur lundi, horaire modifié et enregistré)."
+    ]
+  },
+  {
+    "release": 86,
+    "date": "2026-12-19",
+    "origin": "HK",
+    "hours": 0.5,
+    "title": "Accueil superviseur : plus de défilement avec la rangée Créneaux sans réponse",
+    "items": [
+      "Ma journée : les rangées Créneaux sans réponse et Tâches de Youssef sont resserrées quand l’écran est plein, pour que l’Accueil (élève et superviseur) tienne sans défiler sur iPhone."
+    ]
+  },
+  {
+    "release": 85,
+    "date": "2026-12-19",
+    "origin": "HK",
+    "hours": 0.5,
+    "title": "Tâche à traiter : menus bloqués jusqu’au traitement",
+    "items": [
+      "Tant qu’une tâche demandée par HK (ou les parents) n’est pas traitée, Youssef ne peut ouvrir aucun autre menu : la fenêtre « Nouvelle tâche à traiter » reste affichée, sans bouton pour la fermer.",
+      "Pour la débloquer, il ouvre la tâche et choisit une des trois réponses : « Je la ferai le… », « Commentaire » ou « C’est fait ». Si la fiche est fermée sans réponse, la fenêtre revient.",
+      "Les vues superviseur et parents ne sont pas concernées.",
+      "Fiche d’un événement : le bouton « Supprimer » n’apparaît plus sur les tâches (seulement sur les événements simples, comme le doublon importé de l’école)."
+    ]
+  },
+  {
+    "release": 84,
+    "date": "2026-12-19",
+    "origin": "HK",
+    "hours": 0.5,
+    "title": "Nouvelles tâches visibles à l’ouverture, Ma journée plus claire",
+    "items": [
+      "Une tâche ajoutée par HK (ou les parents) s’affiche maintenant à l’ouverture de l’app de Youssef, même sans échéance, tant qu’il ne l’a pas traitée (date choisie, commentaire ou « C’est fait »). La fenêtre se ferme avec ×, elle ne bloque rien.",
+      "Ma journée : les nouvelles tâches à traiter apparaissent en premier (« Nouvelle tâche de Karim… Touche pour la traiter »), aussi dans la vue superviseur.",
+      "Ma journée : les créneaux passés à renseigner sont regroupés sur une ligne « Fait ou pas fait ? » qu’on ouvre d’un toucher ; réponses « Oui, fait », « En partie », « Non ».",
+      "Doublons du planning de l’école (ex. « APS1 - Validation Partie 2 - … » à côté de l’examen officiel du 14.12) : signalés ⚠️ dans Ma journée et dans la fiche de l’événement, avec un bouton « Supprimer » ; c’est à Youssef de les retirer, rien n’est effacé automatiquement. La liste des experts est retirée du titre dans Ma journée.",
+      "Textes plus explicites : « Mes tâches » / « Tâches de Youssef », « sans date », « Tout est à jour ».",
+      "Ouvrir une tâche sans date ne montre plus « Invalid Date » dans l’Agenda."
+    ]
+  },
+  {
+    "release": 83,
+    "date": "2026-12-19",
+    "origin": "HK",
+    "hours": 0.5,
+    "title": "Vue superviseur sans défilement, Journal d’activité complet",
+    "items": [
+      "Journal d’activité (vue HK) : trois onglets, Journal, Suivi du jour et Dérogations. Tout le détail est visible sans rien déplier, un onglet à la fois.",
+      "Journal : toutes les activités de Youssef (ouvertures, consultations, tâches, QCM, chronomètres) restent affichées jour par jour, en pages ‹ 1 / N › ; le titre du jour reste visible sur chaque page et les filtres Période / Activité fonctionnent comme avant.",
+      "Suivi du jour : créneaux renseignés et temps réalisé de nouveau affichés directement.",
+      "Accueil (élève et superviseur) : Ma journée en pages quand il y a des créneaux à renseigner, textes longs résumés ; la rangée Objectifs / Formation / Mon bilan et la ligne d’heures restent visibles.",
+      "Écrans vérifiés à la hauteur réelle d’un iPhone (barres du haut et du bas comprises), élève et superviseur : aucun défilement."
+    ]
+  },
+  {
+    "release": 82,
+    "date": "2026-12-19",
+    "origin": "HK",
+    "hours": 0.5,
+    "title": "Agenda : toucher une date, plus clair",
+    "items": [
+      "Toucher un jour le sélectionne et affiche ses événements juste en dessous, sans changer de vue : on reste en Semaine ou en Mois.",
+      "« Aujourd’hui » revient au jour même sans réinitialiser la vue ni les filtres ; il est grisé quand on y est déjà.",
+      "Le titre du jour affiché est écrit en entier (ex. « Dimanche 20 décembre », « Aujourd’hui · samedi 19 décembre ») et aujourd’hui est en rouge, comme sur iPhone.",
+      "« Tâches en retard » reste à sa place quel que soit le jour touché (la liste ne bouge plus).",
+      "Balayer l’écran Agenda vers la gauche ou la droite change de semaine ou de mois, au lieu d’ouvrir un autre onglet ; en mode Mois, on arrive sur aujourd’hui dans le mois en cours.",
+      "Vue superviseur › Agenda : même comportement, en lecture seule."
+    ]
+  },
+  {
+    "release": 81,
+    "date": "2026-12-19",
+    "origin": "HK",
+    "hours": 0.5,
+    "title": "Agenda repensé, plus simple",
+    "items": [
+      "Agenda : la semaine s’affiche en pastilles comme dans Calendrier sur iPhone (jour choisi en bleu, aujourd’hui en rouge).",
+      "« À programmer », « Tâches en retard » et « Planning de réussite » sont regroupés dans une petite liste qu’on ouvre d’un toucher.",
+      "En dessous, la journée choisie avec les heures à gauche, le statut de chaque créneau et les filtres en petites pastilles.",
+      "Mode Mois : on touche un jour pour voir ses événements ; l’écran tient sans défiler, en clair comme en sombre.",
+      "Vue superviseur › Agenda : même présentation, en lecture seule."
+    ]
+  },
+  {
     "release": 80,
     "date": "2026-12-19",
     "origin": "HK",
