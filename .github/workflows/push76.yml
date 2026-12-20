@@ -14,6 +14,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   send:
+    # Uniquement sur le dépôt partagé : les copies (fork) n'ont pas les secrets.
+    if: github.repository == 'RATPI007/aps-study-demo'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
