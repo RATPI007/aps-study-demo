@@ -30,7 +30,7 @@ export async function run76({db,send,now,window,dry=false,stamp=()=>new Date(),l
       for(const d of list){
         if(dry){log('[essai] '+m.key+' → '+m.body);delivered=true;continue}
         try{await send(d.data().subscription,m);delivered=true}
-        catch(e){if(e?.statusCode===404||e?.statusCode===410){await d.ref.delete();log('Appareil expiré retiré')}else{failed++;log('Envoi échoué '+(e?.statusCode||e?.message))}}
+        catch(e){if(e?.statusCode===404||e?.statusCode===410){await d.ref.delete();log('Appareil expiré retiré')}else{failed++;let host='?';try{host=new URL(d.data().subscription?.endpoint).host}catch{}log('Envoi échoué '+(e?.statusCode||e?.message)+' · '+m.key+' · '+host+' · '+String(e?.body||'').slice(0,200))}}
       }
       // Une panne passagère : on réessaiera au prochain passage tant que la fenêtre le permet.
       if(delivered){sentMap[m.key]=now;total++}
