@@ -4,7 +4,7 @@ import {supervisionSnapshot,restriction52,popupModel64,freshTasks83} from './v52
 import {readTarget,rememberTarget,forgetTarget} from './v53-supervision-storage.mjs?v=64';
 import * as studentView58 from './v53-student-view.mjs?v=83';
 import {categories71,validateAssignment71} from './v71-assigned.mjs?v=71';
-import {events88,sessions88,summary88,duration88,ago88,day88} from './v88-activity.mjs?v=89';
+import {events88,sessions88,summary88,duration88,ago88,day88,activityCard90,renderActive90} from './v88-activity.mjs?v=90';
 import {toFill76,dayRows76,daySummary76,answer76,tone76,hours76,shiftDay76,isSlot76,cleanTitle83} from './v76-day.mjs?v=83';
 const {projectStudent}=studentView58;
 const pedagogicalNotices57=studentView58.pedagogicalNotices57||(()=>[]);
@@ -528,6 +528,22 @@ function mirrorNotify79(body){
   box.innerHTML=p?prefsMarkup79(p):'<p class="v33row">Youssef n’a pas encore ouvert ses réglages de notifications.</p>';
  }).catch(e=>{if(box.isConnected)box.innerHTML='<p class="v33row">'+(/permission|insufficient/i.test(String(e?.code||e?.message))?'Réglages pas encore visibles : la règle Firebase de lecture doit être publiée.':'Réglages indisponibles pour le moment.')+'</p>'});
 }
+let activeMirror90=null,activeMirrorRequest90=null;
+async function mirrorTime90(){
+ if(!mirrorMode55||currentView!=='mirror55:home'||!cloudReady||!cloudAuthorized||cloudUser?.uid!==mirrorOwner55||document.hidden)return;
+ const el=activityCard90(document.getElementById('mirror55page'));if(!el)return;
+ const owner=mirrorOwner55,request=mirrorRequest63;
+ const valid=()=>mirrorMode55&&cloudReady&&cloudAuthorized&&cloudUser?.uid===owner&&mirrorOwner55===owner&&mirrorRequest63===request&&currentView==='mirror55:home';
+ try{
+  const target=await target63(owner);if(!valid())return;
+  const key=owner+':'+target;if(activeMirror90?.key!==key)activeMirror90={key,rows:null,at:0,error:''};
+  const cache=activeMirror90,draw=()=>{if(valid()&&activeMirror90===cache)renderActive90(activityCard90(document.getElementById('mirror55page')),cache.rows,cache.error||(!cache.rows?'Chargement…':''))};draw();
+  if(Date.now()-cache.at<60000||activeMirrorRequest90===cache)return;
+  activeMirrorRequest90=cache;
+  try{const data=await cloud.loadAudit52(target);if(!valid()||activeMirror90!==cache)return;cache.rows=data.weekly||[];cache.at=Date.now();cache.error='';draw()}catch{if(valid()&&activeMirror90===cache){cache.at=Date.now();cache.error='Synchronisation indisponible';draw()}}finally{if(activeMirrorRequest90===cache)activeMirrorRequest90=null}
+ }catch{if(valid())renderActive90(el,null,'Synchronisation indisponible')}
+}
+setInterval(()=>{void mirrorTime90()},30000);
 function mirrorPage55(view,refresh=false){
  if(!leavePreview68())return;
  view={category33:'tasks33',chapters:'reviseFull'}[view]||view; // V79 : pages élève sans miroir propre → équivalent en lecture seule
@@ -541,7 +557,7 @@ function mirrorPage55(view,refresh=false){
  if(refresh){const owner=mirrorOwner55;target63(owner).then(target=>cloud.loadSupervision(target)).then(async r=>{if(r.progress&&mirrorMode55&&cloudUser?.uid===owner&&currentView==='mirror55:'+view&&body.isConnected&&!body.querySelector('dialog[open]')&&!body.contains?.(document.activeElement)&&await isSupervisor71()){remote55=r.progress;if(r.notices72)mirrorNotices79=r.notices72;mirrorPage55(view,false)}}).catch(()=>{})}
  if(!remote55){body.textContent='Progression indisponible. Retour à l’accueil pour actualiser.';return}
  const m=mirror53(remote55);try{badge57()}catch{}
- if(view==='home'){body.innerHTML=homeMarkup55(m,mirrorQuote63,role71==='HK'?'Karim':(cloudUser?.displayName?.split(' ')[0]||'Parents'),true);bindHome55(body,m,true);return}
+ if(view==='home'){body.innerHTML=homeMarkup55(m,mirrorQuote63,role71==='HK'?'Karim':(cloudUser?.displayName?.split(' ')[0]||'Parents'),true);bindHome55(body,m,true);void mirrorTime90();return}
  if(view==='agenda'){mirrorAgenda57(body,m);return}
  if(view==='courses'){body.innerHTML=coursesMarkup59();return}
  if(view==='flash'){mirrorFlash59(body);return}
