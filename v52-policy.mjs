@@ -76,11 +76,11 @@ export function popupModel64(p){
 // V83 — Nouvelles tâches demandées (HK / parents) pas encore traitées : affichées à l'ouverture, sans bloquer.
 // Traitée = date choisie (plus « à programmer »), commentaire laissé, faite ou annulée.
 export function freshTasks83(rows){
- return (Array.isArray(rows)?rows:[]).filter(x=>{const d=x?.data||{};return (d.assigned71||['Karim','Parents'].includes(d.request47))&&!['Terminé','Annulé'].includes(d.status)&&d.pending48&&!String(d.note78||'').trim()})
+ return (Array.isArray(rows)?rows:[]).filter(x=>{const d=x?.data||{};return (d.assigned71||['Karim','Parents'].includes(d.request47))&&!['Terminé','Annulé'].includes(d.status)&&d.pending48&&!(String(d.note78||'').trim()&&String(d.note78At||'')<'2026-12-21')})
   .map(x=>({kind:'events',id:x.id,key:'events:'+x.id,title:typeof x.data.title==='string'&&x.data.title?x.data.title:'Tâche',due:x.data.deadline48||'',by:x.data.request47||'',fresh:true}))
   .sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999')||a.title.localeCompare(b.title));
 }
 export function freshModel83(rows){
  if(!rows.length)return null;
- return {title:rows.length>1?'Nouvelles tâches à traiter':'Nouvelle tâche à traiter',info:'Ouvre chaque tâche et choisis : « Je la ferai le… », « Commentaire » ou « C’est fait ». Tant que ce n’est pas fait, les autres menus restent fermés.',rows,signature:'fresh:'+rows.map(r=>r.key).join('|')};
+ return {title:rows.length>1?'Nouvelles tâches à traiter':'Nouvelle tâche à traiter',info:'Ouvre chaque tâche. Effectue l’action demandée ou programme un créneau dans l’agenda. Les autres menus sont accessibles après traitement.',rows,signature:'fresh:'+rows.map(r=>r.key).join('|')};
 }
