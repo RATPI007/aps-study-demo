@@ -1,6 +1,6 @@
 // V52 – visible, student-only workflow. No claim of server-enforced browser navigation.
 import {supervisionSnapshot,restriction52,validPlan52,resolved,popupModel64,freshTasks83,freshModel83} from './v52-policy.mjs?v=89';
-import {device89,events88,active89,duration88} from './v88-activity.mjs?v=89';
+import {device89,activityCard90,renderActive90} from './v88-activity.mjs?v=90';
 const STUDENT_FINGERPRINT='3e34fa8e96920d152f53f4e1e9157be4256a4ecc8cddecdb6d818fb98513082d';
 let actor='',student=false,roleGeneration=0,identityPending='',overrides=[],lastOverride=0,overrideLoading=false,opened='',lastPopup='',lastLevel=-1,auditBusy=false;
 const rawGo=go,rawWrite=v28Write,rawBegin=begin,rawOfficial=startOfficial,rawFinish=finish;
@@ -236,12 +236,11 @@ for(const name of ['pointerdown','keydown','touchstart','scroll'])document.addEv
 function heartbeat89(){const now=Date.now(),from=tick89;tick89=now;if(!isStudent()||document.hidden||!document.hasFocus()||now-from>60000)return;const ms=Math.max(0,Math.min(now,lastInput89+idle89)-from);if(ms>0)record('view','',String(currentView),'active',ms)}
 async function homeTime89(){
  if(!isStudent()||currentView!=='home')return;
- const host=document.querySelector('#app .home66')||document.getElementById('app');let el=document.getElementById('active89');
- if(!el){el=document.createElement('section');el.id='active89';el.className='panel';el.style.cssText='padding:8px 12px;display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:13px';host.append(el);el.textContent='Temps actif · Chargement…'}
- if(!reading89&&Date.now()-lastRead89>60000){reading89=true;const owner=actor;try{const a=await cloud.loadAudit52(owner);if(actor===owner){audit89=a.weekly||[];lastRead89=Date.now()}}catch{if(actor===owner)el.textContent='Temps actif · Synchronisation indisponible'}finally{reading89=false}}
- if(!lastRead89||!el.isConnected||!isStudent())return;
- const pending=readQueue(actor).map(x=>({...x,eventId:x.id,at:Date.now()})),ev=events88([...audit89,...local89,...pending],[]),now=Date.now(),today=new Date();today.setHours(0,0,0,0);const monday=new Date(today);monday.setDate(today.getDate()-(today.getDay()+6)%7);
- el.textContent='Temps actif · Aujourd’hui '+duration88(active89(ev,+today,now))+' · Semaine '+duration88(active89(ev,+monday,now));
+ const el=activityCard90(document.getElementById('app'));if(!el)return;
+ const owner=actor;
+ const display=()=>{if(actor!==owner||!el.isConnected||!isStudent()||currentView!=='home')return;const pending=readQueue(actor).map(x=>({...x,eventId:x.id,at:Date.now()}));renderActive90(el,lastRead89?[...audit89,...local89,...pending]:null,lastRead89?'':'Chargement…')};
+ display();
+ if(!reading89&&Date.now()-lastRead89>60000&&!document.hidden){reading89=true;try{const a=await cloud.loadAudit52(owner);if(actor===owner){audit89=a.weekly||[];lastRead89=Date.now();display()}}catch{if(actor===owner&&el.isConnected)renderActive90(el,lastRead89?[...audit89,...local89]:null,'Synchronisation indisponible')}finally{reading89=false}}
 }
 setInterval(()=>{heartbeat89();void homeTime89()},30000);
 document.addEventListener('visibilitychange',()=>{tick89=Date.now();if(!document.hidden){lastInput89=Date.now();void homeTime89()}});
