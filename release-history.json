@@ -1,5 +1,16 @@
 [
   {
+    "release": 89,
+    "date": "2026-12-21",
+    "origin": "HK",
+    "title": "Tâches, agenda et suivi d’activité",
+    "items": [
+      "Parcours obligatoire des tâches corrigé : ouverture directe de l’agenda, enregistrement lié et validation des demandes de création ou modification.",
+      "Notifications de Youssef en lecture seule côté superviseur.",
+      "Journal : type d’appareil, actions et temps actif mesuré ; compteur aujourd’hui et semaine sur l’accueil. Les anciennes durées ne sont pas reconstituées."
+    ]
+  },
+  {
     "release": 88,
     "date": "2026-12-19",
     "origin": "HK",

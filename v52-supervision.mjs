@@ -1,10 +1,10 @@
 // V53, supervision. Never copies remote progress into S or local progress.
 // Identity check only controls navigation; Firestore rules are the authorization boundary.
-import {supervisionSnapshot,restriction52,popupModel64,freshTasks83} from './v52-policy.mjs?v=85';
+import {supervisionSnapshot,restriction52,popupModel64,freshTasks83} from './v52-policy.mjs?v=89';
 import {readTarget,rememberTarget,forgetTarget} from './v53-supervision-storage.mjs?v=64';
 import * as studentView58 from './v53-student-view.mjs?v=83';
 import {categories71,validateAssignment71} from './v71-assigned.mjs?v=71';
-import {events88,sessions88,summary88,duration88,ago88,day88} from './v88-activity.mjs?v=88';
+import {events88,sessions88,summary88,duration88,ago88,day88} from './v88-activity.mjs?v=89';
 import {toFill76,dayRows76,daySummary76,answer76,tone76,hours76,shiftDay76,isSlot76,cleanTitle83} from './v76-day.mjs?v=83';
 const {projectStudent}=studentView58;
 const pedagogicalNotices57=studentView58.pedagogicalNotices57||(()=>[]);
@@ -88,30 +88,30 @@ function row88(html,attrs=''){const b=document.createElement(attrs?'button':'div
 function activity88(audit,progress){
  const wrap=document.createElement('section');wrap.className='act88';const now=Date.now();
  if(!audit){wrap.innerHTML='<p>Journal indisponible pour le moment (connexion ou règles Firebase). Réessaie avec ↻.</p>';return wrap}
- const sessions=sessions88(events88(audit.recent,progress?.history)),sum=summary88(sessions,now),today=day88(now);
+ const sessions=sessions88(events88([...(audit.weekly||[]),...(audit.recent||[])],progress?.history)),sum=summary88(sessions,now),today=day88(now);
  if(!day88sel||!sum.week.some(d=>d.day===day88sel))day88sel=today;
  const max=Math.max(...sum.week.map(d=>d.ms),1),recent=sum.last&&now-sum.last<15*60000;
  wrap.innerHTML='<div class="panel last88"><span class="dot88'+(recent?' on':'')+'"></span><span class="v33label"><small>Dernière activité</small><strong>'+(sum.last?esc(ago88(sum.last,now)):'Aucune activité')+'</strong></span><small>'+(sum.last?esc(new Date(sum.last).toLocaleString('fr-CH',{weekday:'short',hour:'2-digit',minute:'2-digit'})):'')+'</small></div>'
- +'<div class="stats88"><p><strong>'+sum.activeDays+'/7</strong><small>jours actifs</small></p><p><strong>'+(sum.ms?esc(duration88(sum.ms)):'0')+'</strong><small>dans l’app · 7 j</small></p><p><strong>'+sum.count+'</strong><small>sessions · 7 j</small></p></div>'
+ +'<div class="stats88"><p><strong>'+sum.activeDays+'/7</strong><small>jours actifs</small></p><p><strong>'+(sum.ms?esc(duration88(sum.ms)):'0')+'</strong><small>temps actif mesuré · 7 j</small></p><p><strong>'+sum.count+'</strong><small>sessions · 7 j</small></p></div>'
  +'<div class="week88" role="group" aria-label="7 derniers jours">'+sum.week.map(d=>{const dt=new Date(d.day+'T12:00');return '<button type="button" data-day88="'+d.day+'" aria-pressed="'+(d.day===day88sel)+'" aria-label="'+esc(dt.toLocaleDateString('fr-CH',{weekday:'long',day:'numeric'}))+' : '+(d.ms?esc(duration88(d.ms)):'aucune activité')+'"><i style="height:'+(d.ms?Math.max(8,Math.round(44*d.ms/max)):3)+'px"></i><small>'+esc(dt.toLocaleDateString('fr-CH',{weekday:'narrow'}))+'</small></button>'}).join('')+'</div><div id="day88"></div>';
  for(const b of wrap.querySelectorAll('[data-day88]'))b.onclick=()=>{day88sel=b.dataset.day88;session88=-1;const next=activity88(audit,progress);wrap.replaceWith(next);fitAll88(next)};
  const box=wrap.querySelector('#day88'),day=sum.week.find(d=>d.day===day88sel),label=day.day===today?'Aujourd’hui':new Date(day.day+'T12:00').toLocaleDateString('fr-CH',{weekday:'long',day:'numeric',month:'long'});
  const hm=t=>new Date(t).toLocaleTimeString('fr-CH',{hour:'2-digit',minute:'2-digit'});
  const s=day.sessions[session88];
  if(s){
-  box.innerHTML='<div class="head88"><button type="button" data-back88>‹ '+esc(label)+'</button><small>'+esc(hm(s.start))+' – '+esc(hm(s.end+TAIL88s))+' · '+esc(duration88(s.ms))+'</small></div><section class="v33list list88"></section>';
+  box.innerHTML='<div class="head88"><button type="button" data-back88>‹ '+esc(label)+'</button><small>'+esc(hm(s.start))+' – '+esc(hm(s.end))+' · '+esc(duration88(s.ms))+'</small></div><section class="v33list list88"></section>';
   box.querySelector('[data-back88]').onclick=()=>{session88=-1;const next=activity88(audit,progress);wrap.replaceWith(next);fitAll88(next)};
-  const rows=s.steps.map(x=>row88('<time>'+esc(hm(x.t))+'</time><span class="v33label"><strong>'+esc(x.kind==='open'?'Ouvre l’application':x.kind==='qcm'?'QCM terminé : '+x.title:viewName88(x.view))+'</strong>'+(x.kind==='qcm'&&Number.isFinite(x.score)&&x.total>0?'<small>'+x.score+'/'+x.total+'</small>':'')+'</span><small class="dur88">'+(x.kind==='qcm'?'':esc(duration88(x.ms)))+'</small>'));
+  const visible=s.steps.filter(x=>x.kind!=='active');const rows=(visible.length?visible:[{kind:'view',view:s.steps[0]?.view,t:s.start,ms:0}]).map(x=>row88('<time>'+esc(hm(x.t))+'</time><span class="v33label"><strong>'+esc(x.kind==='open'?'Ouvre l’application':x.kind==='qcm'?'QCM terminé : '+x.title:x.kind==='view'?viewName88(x.view):([['complete','Tâche terminée'],['plan','Tâche planifiée'],['task_update','Action']].find(y=>y[0]===x.kind)?.[1]||'Action')+(x.action?' · '+x.action:'')+(x.title?' · '+x.title:''))+'</strong>'+(x.kind==='qcm'&&Number.isFinite(x.score)&&x.total>0?'<small>'+x.score+'/'+x.total+'</small>':'')+'</span><small class="dur88">'+''+'</small>'));
   pages88(box.querySelector('.list88'),rows,'s:'+s.start);
  }else{
   box.innerHTML='<div class="head88"><strong>'+esc(label)+'</strong><small>'+(day.sessions.length?day.sessions.length+' session'+(day.sessions.length>1?'s':'')+' · '+esc(duration88(day.ms)):'')+'</small></div><section class="v33list list88"></section>';
-  const rows=day.sessions.map((x,i)=>{const names=[...new Set(x.steps.filter(y=>y.kind==='view').map(y=>viewName88(y.view)))];return row88('<time>'+esc(hm(x.start))+'</time><span class="v33label"><strong>'+esc(duration88(x.ms))+(x.opened?' · ouverture':'')+'</strong><small>'+esc(names.slice(0,3).join(', ')+(names.length>3?' +'+(names.length-3):'')||'Accueil')+(x.qcm?' · '+x.qcm+' QCM':'')+'</small></span>'+v33Chevron(),String(i))});
+  const rows=day.sessions.map((x,i)=>{const names=[...new Set(x.steps.filter(y=>y.kind==='view').map(y=>viewName88(y.view)))];return row88('<time>'+esc(hm(x.start))+'</time><span class="v33label"><strong>'+esc(x.device||'Non identifié')+' · '+(x.measured?esc(duration88(x.ms)):'durée non mesurée')+(x.opened?' · ouverture':'')+'</strong><small>'+esc(names.slice(0,3).join(', ')+(names.length>3?' +'+(names.length-3):'')||'Accueil')+(x.qcm?' · '+x.qcm+' QCM':'')+'</small></span>'+v33Chevron(),String(i))});
   const list=box.querySelector('.list88');if(!rows.length)list.innerHTML='<p class="v33row">Aucune activité ce jour-là.</p>';else pages88(list,rows,'d:'+day.day);
   for(const b of rows)b.onclick=()=>{session88=Number(b.dataset.s88);const next=activity88(audit,progress);wrap.replaceWith(next);fitAll88(next)};
  }
  return wrap;
 }
-const TAIL88s=60000;
+
 function suivi88(events){
  const el=suivi76(events),rows=[...el.querySelectorAll(':scope>.row76')];
  if(rows.length){const list=document.createElement('div');list.className='list88s';rows[0].before(list);pages88(list,rows,'suivi:'+(suiviDay76||''))}
@@ -443,12 +443,12 @@ function notices57(){
 }
 function badge57(){
  const b=document.getElementById('bell57');if(!b||!mirrorMode55||!remote55)return;
- const list=notices57(),active=list.filter(x=>x.priority),now=Date.now();
- const captured=active.map(x=>({id:'rem72:'+x.key+':'+(x.date||''),t:now,title:x.title,body:x.body,view:x.view,day:x.date||'',k:3}));
- window.apsNotices72?.refresh(remote55,captured,b,x=>{const day=x.day||x.date;if(x.view==='agenda'&&day){mirrorDate57=a29Parse(day);mirrorAgendaMode57='week'}mirrorPage55(x.view)},active);
- b.onclick=showNotices57;
+ const n=mirrorNoticeRows79().filter(x=>!x.read).length;b.querySelector('b').textContent=n||'';b.setAttribute('aria-label','Notifications de Youssef · '+n+' non lues');b.onclick=showNotices57;
 }
-function showNotices57(){if(!mirrorMode55||cloudUser?.uid!==mirrorOwner55||!cloudReady||!cloudAuthorized)return;badge57();window.apsNotices72?.open()}
+function showNotices57(){
+ if(!mirrorMode55||cloudUser?.uid!==mirrorOwner55||!cloudReady||!cloudAuthorized)return;
+ badge57();window.apsNotices72?.openMirror(mirrorNoticeRows79(),notices57().filter(x=>x.priority),x=>{const day=x.day||x.date;if(x.view==='agenda'&&day){mirrorDate57=a29Parse(day);mirrorAgendaMode57='week'}if(noticeViews79.has(x.view))mirrorPage55(x.view)});
+}
 let flashFilter59='all',flashIndex59=0,flashFlip59=false;
 function mirrorQuestions59(body,progress){
  const all=studentView58.latestRows(progress.v28Records?.aiQuestions).filter(x=>typeof x.data.question==='string').sort((a,b)=>String(b.data.lastAt||b.at).localeCompare(String(a.data.lastAt||a.at))),themes=[...new Set(all.map(x=>String(x.data.theme||'Autre')))].sort();
