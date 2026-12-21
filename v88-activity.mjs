@@ -45,3 +45,24 @@ export function summary88(sessions,now,n=7){
 }
 export function duration88(ms){const m=Math.floor(ms/60000);if(!m)return ms>0?'< 1 min':'0 min';return m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+pad(m%60):'')}
 export function ago88(t,now){const m=Math.round((now-t)/60000);if(m<2)return 'à l’instant';if(m<60)return 'il y a '+m+' min';const h=Math.round(m/60);if(h<24)return 'il y a '+h+' h';const d=Math.round(h/24);return 'il y a '+d+' jour'+(d>1?'s':'')}
+
+/* V90 — shared compact counter, read-only rendering. */
+export function activeTotals90(audit,now=Date.now()){
+ const today=new Date(now);today.setHours(0,0,0,0);const monday=new Date(today);monday.setDate(today.getDate()-(today.getDay()+6)%7);
+ const events=events88(audit,[]);
+ return {today:active89(events,+today,now),week:active89(events,+monday,now)};
+}
+export function activityCard90(host){
+ const home=host?.matches?.('.home66')?host:host?.querySelector?.('.home66');if(!home)return null;
+ let el=home.querySelector('#active89');if(el)return el;
+ el=document.createElement('section');el.id='active89';el.className='panel';el.style.cssText='padding:8px 12px;display:grid;grid-template-columns:1fr 1fr;gap:3px 12px;margin:0;font-size:13px';
+ el.innerHTML='<strong style="grid-column:1/-1">Temps passé sur APS Study</strong><div><small>Aujourd’hui</small><br><b data-active-today>—</b></div><div><small>Cette semaine</small><br><b data-active-week>—</b></div><small data-active-status style="grid-column:1/-1" role="status">Chargement…</small>';
+ const greeting=home.querySelector('.v33greeting');if(greeting)greeting.after(el);else home.prepend(el);return el;
+}
+export function renderActive90(el,audit,status=''){
+ if(!el)return;
+ const totals=Array.isArray(audit)?activeTotals90(audit):null;
+ el.querySelector('[data-active-today]').textContent=totals?duration88(totals.today):'—';
+ el.querySelector('[data-active-week]').textContent=totals?duration88(totals.week):'—';
+ const note=el.querySelector('[data-active-status]');note.textContent=status;note.hidden=!status;
+}
