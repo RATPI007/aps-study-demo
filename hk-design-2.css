@@ -1,0 +1,114 @@
+/* HK Design 2.0 — presentation only, shared across APS Study screens. */
+:root {
+  --bg:#f3f4f6; --panel:#fff; --muted:#566171; --accent:#2858b8;
+  --ui-text:#19212c; --ui-header:var(--panel); --ui-line:#d9dfe7;
+  --ui-button:#edf1f7; --ui-button-text:var(--ui-text); --ui-primary:#2858b8;
+  --ui-on-primary:#fff; --ui-selected:#e3ebfa; --ui-good:#176b48;
+  --ui-bad:#b42332; --ui-warn:#8c5200; --ui-border:var(--ui-line);
+  --v33card:var(--panel); --v33line:var(--ui-line); --v33text:var(--ui-text);
+  --v33sub:var(--muted); --v33bg:var(--bg); --v33blue:var(--accent);
+  --hk-glass:rgba(255,255,255,.92); --hk-shadow:0 6px 24px #19212c12;
+}
+@media (prefers-color-scheme:dark) {
+  :root {
+    --bg:#101216; --panel:#1c2027; --muted:#a9b2c0; --accent:#8cafff;
+    --ui-text:#f2f4f8; --ui-line:#363d48; --ui-button:#282e39;
+    --ui-primary:#8cafff; --ui-on-primary:#101a30; --ui-selected:#293c60;
+    --ui-good:#77d8a5; --ui-bad:#ff8491; --ui-warn:#ffbf7e;
+    --hk-glass:rgba(28,32,39,.94); --hk-shadow:0 6px 24px #0005;
+  }
+}
+body,body:has(.v33wrap),body:has(.home66) {
+  --h77-bg:var(--bg); --h77-card:var(--panel); --h77-label:var(--ui-text);
+  --h77-label2:var(--muted); --h77-sep:var(--ui-line); --h77-tint:var(--accent);
+  --h77-blue:var(--ui-primary); --h77-glass:var(--hk-glass); --h77-sel:var(--ui-selected);
+  --h77-fill:var(--ui-button); --h77-r:16px; --h77-late:var(--ui-bad); --h77-warn:var(--ui-warn);
+  background:var(--bg); color:var(--ui-text); font-family:system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+  letter-spacing:normal; line-height:1.45;
+}
+body:not(.quiz-mode) header,body:has(.home66) header,body:has(.v33wrap) header {
+  display:flow-root; background:var(--bg); border:0;
+  padding:calc(env(safe-area-inset-top,0px) + 8px) max(16px,calc((100vw - 1060px)/2)) 4px;
+}
+body header h1,body:has(.home66) header h1 {font-size:17px;line-height:44px;font-weight:650;color:var(--ui-text);margin:0}
+header>.pill {display:none}
+header h1 small button {color:var(--accent)!important}
+header #bell46,header #bell57,body:has(.home66) #bell46,body:has(.home66) #bell57 {
+  width:44px;height:44px;border-radius:12px;background:var(--ui-button);color:var(--ui-text);
+}
+main,body:has(.v33wrap) main,body:has(.home66) main {padding:8px 16px 16px}
+#app {min-width:0;overflow-wrap:anywhere}
+#app h2 {font-size:clamp(23px,4.5vw,30px);letter-spacing:-.025em;line-height:1.22}
+#app h3 {line-height:1.3}
+#app p {line-height:1.5}
+small,.muted {color:var(--muted)}
+#app .panel,#app .v33list,#app .v33tile,#app .ia70card,#app .ia70tile,#app .r77hero {
+  border-radius:16px; background:var(--panel); color:var(--ui-text);
+  border-color:var(--ui-line); box-shadow:none;
+}
+#app .panel {border:1px solid var(--ui-line)}
+#app .v33list,#app .v33tile,#app .ia70tile {outline:1px solid var(--ui-line);outline-offset:-1px}
+#app .home66 .v33list,#app .home66 .v43counts button,#app .home66 .home66shortcuts .v33tile {
+  background:var(--panel)!important;color:var(--ui-text)!important;border-radius:16px!important;
+  outline:1px solid var(--ui-line);outline-offset:-1px;
+}
+#app .home66quote {outline:none!important}
+#app .v33greeting small {text-transform:none;letter-spacing:0;font-size:13px!important}
+#app .home66 .v33greeting h2 {color:var(--ui-text);letter-spacing:-.03em}
+#app button,#app input,#app select,#app textarea {max-width:100%}
+button:not(:disabled),summary {cursor:pointer}
+button,select,input:not([type=checkbox]):not([type=radio]),textarea {border-radius:10px}
+button.primary,#app .primary,#v34dialog button.primary {
+  background:var(--ui-primary);color:var(--ui-on-primary);border-color:transparent;
+}
+#app .opt.sel {background:var(--ui-selected);color:var(--ui-text);border-color:var(--accent)}
+#app .opt {min-height:56px;white-space:normal;line-height:1.45}
+#app .quiz-action {border-top:1px solid var(--ui-line)}
+#app .a29grid button {min-width:0;font-variant-numeric:tabular-nums}
+#app .a29today {outline:2px solid var(--accent);outline-offset:-2px}
+#app .a29event {text-align:left;overflow-wrap:anywhere}
+#app .a29tabs button,#app .v53switch button,#app [role=tab] {white-space:normal}
+#app .metric,#app .hours77 strong,#app .v43counts strong {font-variant-numeric:tabular-nums}
+dialog {background:var(--panel);color:var(--ui-text);border:1px solid var(--ui-line);border-radius:20px;max-width:calc(100% - 24px);max-height:90dvh;overflow:auto}
+dialog::backdrop {background:#10121688}
+body:not(.quiz-mode) nav,body:has(.home66) nav,body:has(.v33wrap) nav {
+  position:fixed;left:50%;right:auto;transform:translateX(-50%);
+  bottom:calc(env(safe-area-inset-bottom,0px) + 8px);width:min(480px,calc(100% - 20px));
+  padding:5px;gap:3px;border:1px solid var(--ui-line);border-radius:22px;
+  background:var(--panel)!important;box-shadow:var(--hk-shadow);z-index:10;
+}
+nav:empty {display:none!important}
+@supports ((backdrop-filter:blur(12px)) or (-webkit-backdrop-filter:blur(12px))) {
+  body:not(.quiz-mode) nav,body:has(.home66) nav,body:has(.v33wrap) nav {
+    background:var(--hk-glass)!important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  }
+}
+body nav button,body:has(.home66) nav button,body:has(.v33wrap) nav button {
+  min-width:0;min-height:52px;gap:3px;border-radius:16px;
+  color:var(--muted)!important;background:transparent;font-size:11px;line-height:1.2;font-weight:600;letter-spacing:0;
+}
+body nav button.active,body:has(.home66) nav button.active,body:has(.v33wrap) nav button.active {
+  color:var(--accent)!important;background:var(--ui-selected)!important;
+}
+body:not(.quiz-mode) {padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+body:has(.home66) footer,body footer {padding:4px 16px;color:var(--muted);text-align:center}
+body #v34fab,body:has(.home66) #v34fab {background:var(--ui-primary);color:var(--ui-on-primary)}
+body :focus-visible,body:has(.home66) :focus-visible {outline:3px solid var(--accent);outline-offset:2px}
+@media (pointer:coarse) {
+  #app button:not(.a29grid button),#app summary,dialog button {min-height:44px}
+  #app .a29grid button {min-height:40px;height:auto}
+  #app input:not([type=checkbox]):not([type=radio]),#app textarea,#app select {font-size:16px}
+}
+@media (min-width:768px) {
+  body:not(.quiz-mode) header {padding-inline:max(24px,calc((100vw - 1060px)/2))}
+  main,body:has(.v33wrap) main,body:has(.home66) main {padding-inline:24px}
+  .v33wrap,.ia70,#app .home66 {max-width:720px}
+}
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after {animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more) {
+  body:not(.quiz-mode) nav,body:has(.home66) nav,body:has(.v33wrap) nav {
+    background:var(--panel)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+  }
+}
