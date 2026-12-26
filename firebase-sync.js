@@ -15,7 +15,13 @@ export async function createSync(config) {
   function progress(){return doc(db,'users',uid(),'progress','production');}
   async function assignmentRows(target){const owner=uid();const snap=await getDocsFromServer(collection(db,'users',target,'assignedTasks71'));if(uid()!==owner)throw Error('Compte modifié');return snap.docs.map(x=>({id:x.id,data:x.data()}));}
   async function isStudent71(owner){const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(owner));return Array.from(new Uint8Array(hash),x=>x.toString(16).padStart(2,'0')).join('')==='3e34fa8e96920d152f53f4e1e9157be4256a4ecc8cddecdb6d818fb98513082d';}
+  const accessRef92=target=>{if(typeof target!=='string'||!target||target.length>128||target.includes('/'))throw Error('Compte invalide');return doc(db,'users',target,'access92','control');};
+  async function checkHK92(){const owner=uid(),bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(owner));if(uid()!==owner||Array.from(new Uint8Array(bytes),x=>x.toString(16).padStart(2,'0')).join('')!=='7c477a93b45d63e4bf5496fca3321fa3fcc6b03b49c42d2ba9d6fb09746ee27e')throw Error('Action réservée au superviseur principal');return owner;}
   return {
+    async isStudentAccess92(account){const owner=uid();if(owner!==account)throw Error('Compte modifié');const yes=await isStudent71(owner);if(uid()!==owner)throw Error('Compte modifié');return yes;},
+    async loadAccess92(target){const owner=await checkHK92();if(!await isStudent71(target))throw Error('Compte invalide');const snap=await getDocFromServer(accessRef92(target));if(uid()!==owner)throw Error('Compte modifié');return snap.exists()?snap.data():null;},
+    watchAccess92(target,changed,failed){const owner=uid();if(target!==owner)throw Error('Compte invalide');return onSnapshot(accessRef92(target),{includeMetadataChanges:true},snap=>{if(auth.currentUser?.uid!==owner)return;if(snap.metadata.fromCache||snap.metadata.hasPendingWrites){failed();return}changed(snap.exists()?snap.data():null)},failed);},
+    async setAccess92(target,data){const owner=await checkHK92();if(!await isStudent71(target)||uid()!==owner)throw Error('Compte invalide');if(typeof data.locked!=='boolean'||typeof data.message!=='string'||data.message.length>500)throw Error('État invalide');await setDoc(accessRef92(target),{locked:data.locked,message:data.locked?data.message:'',updatedAt:serverTimestamp()});if(uid()!==owner)throw Error('Compte modifié');},
     // V76 — notifications iPhone. Un document par appareil, réglages par compte.
     async savePushDevice76(id,sub,label){
       const owner=uid();
