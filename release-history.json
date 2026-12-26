@@ -1,5 +1,17 @@
 [
   {
+    "release": 92,
+    "date": "2026-12-26",
+    "origin": "HK",
+    "hours": 0.5,
+    "title": "Verrouillage à distance",
+    "items": [
+      "Le superviseur principal peut suspendre et réactiver l’accès depuis le bouton Accès de la vue de supervision.",
+      "Message privé personnalisable, sans code, synchronisé avec Firebase.",
+      "Aucun verrouillage initial ni suppression de données."
+    ]
+  },
+  {
     "release": 91,
     "date": "2026-12-22",
     "origin": "HK",

@@ -1,3 +1,26 @@
+## V92 — 2026-12-26 — HK
+**Verrouillage à distance**
+- Le superviseur principal peut suspendre et réactiver l’accès depuis le bouton Accès de la vue de supervision.
+- Message privé personnalisable, sans code, synchronisé avec Firebase.
+- Aucun verrouillage initial ni suppression de données.
+- Temps de travail : environ 0,5 h (estimation).
+
+## V91 — 2026-12-22 — HK
+**HK Design 2.0**
+- Harmonisation visuelle des écrans, navigation Liquid Glass, composants et typographie.
+- Thèmes clair et sombre, adaptation aux différentes dimensions et focus clavier.
+- Données, historiques, permissions et logique métier conservés.
+
+## V90 — 2026-12-21 — HK
+**Temps actif partagé sur l’accueil**
+- Même compteur compact aujourd’hui et cette semaine pour le compte étudiant et les superviseurs, en lecture seule côté supervision.
+
+## V89 — 2026-12-21 — HK
+**Tâches, agenda et suivi d’activité**
+- Parcours obligatoire des tâches corrigé : ouverture directe de l’agenda, enregistrement lié et validation des demandes de création ou modification.
+- Notifications de Youssef en lecture seule côté superviseur.
+- Journal : type d’appareil, actions et temps actif mesuré ; compteur aujourd’hui et semaine sur l’accueil. Les anciennes durées ne sont pas reconstituées.
+
 ## V88 — 2026-12-19 — HK
 **Journal HK : vraie supervision de l’activité de Youssef**
 - Journal HK refait : l’onglet « Activité » montre seulement l’activité de Youssef (ouvertures de l’app, écrans consultés, QCM terminés, temps passé), sans tâches ni actions.

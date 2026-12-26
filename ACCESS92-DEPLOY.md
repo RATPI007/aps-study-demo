@@ -1,8 +1,9 @@
-# Suspension d’accès — prérequis de déploiement
-Brouillon uniquement. Ne pas fusionner sur main avant vérification Firebase et validation sur deux appareils.
+# Suspension d’accès — V92
+Les règles Firestore existantes doivent autoriser uniquement le superviseur principal à écrire le document privé et le compte étudiant à le lire. Le propriétaire a confirmé leur publication le 26.12.2026 ; le service n'a pas été vérifié par une session authentifiée dans cette intervention.
 
-- Document privé `users/{studentUid}/access92/control` : locked (bool), message (string <= 500), updatedAt (timestamp).
-- Règles à intégrer par le propriétaire dans les règles existantes, sans remplacer le reste : lecture du document uniquement pour le compte étudiant concerné et le superviseur principal authentifié; écriture uniquement par ce superviseur pour le compte étudiant concerné; interdire la suppression et les écritures provenant de tout autre compte. Valider les champs exacts et l'horodatage serveur. Vérifier qu'aucune règle englobante ne réautorise ces opérations.
-- Les règles de progression doivent aussi être auditées pour empêcher les modifications lorsqu'un accès est suspendu, sans empêcher la lecture du document de contrôle ni la réactivation et sans supprimer ou écraser les données. Ne pas modifier les règles de production sans validation et test d'émulateur.
-- Tests indispensables: compte HK, étudiant, parent, compte inconnu, invitations, écriture interdite pour l'étudiant, ouverture après blocage, blocage pendant une session, reprise après déblocage, changement de compte, perte réseau, historique intact. L'interface statique seule ne garantit pas un blocage contre un client modifié.
-- Aucun identifiant personnel, texte privé ni règle de production dans le dépôt. Le message personnalisable est écrit uniquement dans le document Firestore privé.
+- Document privé `users/{studentUid}/access92/control` : locked (bool), message (string <= 500), updatedAt (timestamp). L'absence du document signifie accès ouvert.
+- Le compte étudiant ne peut pas modifier ce document. Le parent n'a pas accès au message. Le superviseur principal garde les accès de supervision.
+- Les règles conditionnent la lecture et les écritures de progression de l'étudiant à l'absence de suspension. Les données ne sont pas supprimées.
+- Tests réalisés : 18 tests ciblés, dont accès initial et live simulé, message privé, rôle non autorisé, retour de synchronisation et conservation des données. Contrôle syntaxique des modules et du script principal. Deux tests historiques inchangés échouent en dehors de ce périmètre.
+- Avant activation réelle : vérifier l'état « Application accessible » côté superviseur, puis tester la suspension et la réactivation sur les deux appareils d'essai. Aucun état de verrouillage n'a été écrit par l'assistant. Les fichiers statiques publics et caches locaux ne constituent pas une frontière d'autorisation ; la protection des opérations Firestore relève des règles serveur.
+- Ne pas publier un message privé ou un identifiant personnel dans GitHub.
