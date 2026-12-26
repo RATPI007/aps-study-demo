@@ -56,8 +56,12 @@ function startWatch92(account,adapter){
   if(active!==account||!stateMachine.current(account,g))return;
   clearTimeout(watchTimer);clearTimeout(retryTimer);
   let next;try{next=decodeAccess92(data)}catch{failed();return}
-  current=next;const initial=!!waiter;
+  const previous=current;current=next;const initial=!!waiter;
   stateMachine.apply(account,g,data);settle92(!next.locked);
+  if(cloudReady&&cloudUser?.uid===account){
+   if(next.locked){stopOwnProgressWatch();clearTimeout(syncTimer)}
+   else if(!previous||previous.locked){startOwnProgressWatch();if(dirty)scheduleSync(0);else void refreshProgress()}
+  }
   if(!initial&&!next.locked&&!cloudReady&&cloudUser?.uid===account)setTimeout(()=>{if(active===account&&current&&!current.locked&&!cloudReady&&cloudUser?.uid===account){if(cloudBusy)reconnect92(account,adapter);else cloudAction(openAccount)}},50);
  },failed)}catch{failed()}
 }
