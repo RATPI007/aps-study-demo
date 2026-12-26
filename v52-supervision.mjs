@@ -6,6 +6,7 @@ import * as studentView58 from './v53-student-view.mjs?v=83';
 import {categories71,validateAssignment71} from './v71-assigned.mjs?v=71';
 import {events88,sessions88,summary88,duration88,ago88,day88,activityCard90,renderActive90} from './v88-activity.mjs?v=90';
 import {toFill76,dayRows76,daySummary76,answer76,tone76,hours76,shiftDay76,isSlot76,cleanTitle83} from './v76-day.mjs?v=83';
+import {openControl92} from './v92-access.mjs?v=92';
 const {projectStudent}=studentView58;
 const pedagogicalNotices57=studentView58.pedagogicalNotices57||(()=>[]);
 const HK_FINGERPRINT='7c477a93b45d63e4bf5496fca3321fa3fcc6b03b49c42d2ba9d6fb09746ee27e';
@@ -244,8 +245,8 @@ if(typeof window!=='undefined'){
  },15000);
 }
 
-function hkToolbar64(){return role71==='HK'?'<button type="button" class="hk66journal" data-hk64="journal">Journal HK ›</button>':''}
-function bindHK64(host){for(const b of host.querySelectorAll('[data-hk64]'))b.onclick=()=>supervision(b.dataset.hk64);
+function hkToolbar64(){return role71==='HK'?'<button type="button" class="hk66journal" data-hk64="journal">Journal HK ›</button><button type="button" class="hk66journal" data-access92>🔒 Accès</button>':''}
+function bindHK64(host){for(const b of host.querySelectorAll('[data-access92]'))b.onclick=async()=>{try{const owner=cloudUser?.uid;if(!await isHK())return;const target=await target63(owner);await openControl92({adapter:cloud,target,verify:async()=>cloudUser?.uid===owner&&await isHK()})}catch{alert('État d’accès indisponible.')}};for(const b of host.querySelectorAll('[data-hk64]'))b.onclick=()=>supervision(b.dataset.hk64);
  const bar=host.querySelector('.hk66bar');
  if(bar&&role71==='HK'&&['mirror55:home','mirror55:tasks33','mirror55:agenda'].includes(currentView)){
  const add=document.createElement('button');add.type='button';add.className='primary';add.textContent='＋';add.setAttribute('aria-label','Assigner une tâche');add.title='Assigner une tâche';add.onclick=()=>openAssign71();bar.append(add);

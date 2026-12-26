@@ -1530,7 +1530,7 @@ function gate(){v34Refresh();
 }
 function warmCloud(){
   if(cloud||cloudLoading)return;
-  cloudLoading=import('./firebase-sync.js?v=79').then(m=>m.createSync({
+  cloudLoading=import('./firebase-sync.js?v=92').then(m=>m.createSync({
     apiKey:'AIzaSyA-WBiZuJsC_gSIJu8hwx_1P6OJ3W-aERc',
     authDomain:'aps-study-89baa.firebaseapp.com',projectId:'aps-study-89baa',
     storageBucket:'aps-study-89baa.firebasestorage.app',messagingSenderId:'726729584692',
@@ -1600,7 +1600,7 @@ async function recoverHistory(){return cloudAction(async()=>{
 
 async function openAccount(){
   if(!cloudAuthorized||!cloudUser)return;
-  const account=cloudUser.uid;key=legacyKey+'-uid-'+account;rotationKey=key+'-qcm-rotation';
+  const account=cloudUser.uid;if(!await (await import('./v92-access.mjs?v=92')).allowOpen92(account,cloud)||cloudUser?.uid!==account)return;key=legacyKey+'-uid-'+account;rotationKey=key+'-qcm-rotation';
   const localKey=key,local=readLocal(key),meta=readLocal(stateKey()),remote=await cloud.load();
   if(cloudUser?.uid!==account||key!==localKey)return;
   if(remote.progress!==null&&!validProgress(remote.progress))throw Error('Sauvegarde distante invalide.');
@@ -1720,7 +1720,7 @@ function loadCloud(){return cloudAction(async()=>{
 function logoutCloud(){return cloudAction(async()=>{
   pauseQcmTime();await syncNow();
   if(dirty&&!confirm('Des progrès ne sont pas synchronisés. Ils restent enregistrés sur cet appareil. Se déconnecter ?'))return;
-  stopOwnProgressWatch();await cloud.logout();v33Trail=[];v33Cursor=-1;v33TrailAccount=null;if(typeof v32Home==='function'){v32Quote=null;v32QuoteAccount=null;}clearTimeout(syncTimer);clearInterval(timer);session=null;cloudReady=false;cloudUser=null;cloudAuthorized=false;dirty=false;blocked=false;key='aps-study-develop-v2-locked';rotationKey=key+'-qcm-rotation';S=emptyProgress();cloudMessage='Déconnecté.';gate();
+  stopOwnProgressWatch();await cloud.logout();(await import('./v92-access.mjs?v=92')).stopAccess92();v33Trail=[];v33Cursor=-1;v33TrailAccount=null;if(typeof v32Home==='function'){v32Quote=null;v32QuoteAccount=null;}clearTimeout(syncTimer);clearInterval(timer);session=null;cloudReady=false;cloudUser=null;cloudAuthorized=false;dirty=false;blocked=false;key='aps-study-develop-v2-locked';rotationKey=key+'-qcm-rotation';S=emptyProgress();cloudMessage='Déconnecté.';gate();
 });}
 function testBackupPanel(){
   return '<section class="panel"><h3>Connexion Google</h3>'+
@@ -2533,4 +2533,4 @@ body:has(.home66) #v34fab{background:var(--h77-blue);bottom:calc(env(safe-area-i
 @media(prefers-reduced-motion:reduce){.home66 *,body:has(.home66) nav button{transition:none!important}}
 body:has(.home66) :focus-visible{outline:3px solid var(--h77-tint);outline-offset:2px}
 </style>
-<script src="./v70-ai.js?v=72"></script><script src="./v73-notice-policy.js?v=73"></script><script src="./v72-notices.js?v=89"></script><script src="./v76-push.js?v=78"></script><script src="./v77-hours.js?v=87"></script><script src="./fit-ecran.js?v=86"></script><script type="module" src="./v52-supervision.mjs?v=90"></script><script type="module" src="./v52-gate.mjs?v=90"></script><link rel="stylesheet" href="./hk-design-2.css?v=91"></html>
+<script src="./v70-ai.js?v=72"></script><script src="./v73-notice-policy.js?v=73"></script><script src="./v72-notices.js?v=89"></script><script src="./v76-push.js?v=78"></script><script src="./v77-hours.js?v=87"></script><script src="./fit-ecran.js?v=86"></script><script type="module" src="./v52-supervision.mjs?v=92"></script><script type="module" src="./v52-gate.mjs?v=90"></script><link rel="stylesheet" href="./hk-design-2.css?v=91"></html>
